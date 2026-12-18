@@ -761,7 +761,30 @@
       if (ti) ti.textContent = et.titre || '';
       if (de) { de.textContent = et.detail || ''; de.hidden = !et.detail; }
     });
+    ajusterMarque();
   };
+
+  // Nom du commerce dans l'en-tête : jamais coupé. Une ligne s'il tient, sinon deux lignes
+  // équilibrées (trois au plus pour un très long nom), en réduisant un peu la taille si besoin.
+  function ajusterMarque() {
+    var nom = document.querySelector('.entete .marque-nom');
+    if (!nom || !nom.clientWidth) return;
+    nom.style.fontSize = '';
+    nom.classList.remove('sur-lignes');
+    if (nom.scrollWidth <= nom.clientWidth + 1) return;
+    nom.classList.add('sur-lignes');
+    var taille = parseFloat(getComputedStyle(nom).fontSize) || 16;
+    for (var k = 0; k < 40; k++) {
+      var cs = getComputedStyle(nom);
+      var lh = parseFloat(cs.lineHeight) || taille * 1.04;
+      var pad = (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0);
+      var lignes = Math.round((nom.scrollHeight - pad) / lh);
+      if (nom.scrollWidth <= nom.clientWidth + 1 && lignes <= (taille > 13.5 ? 2 : 3)) return;
+      if (taille <= 11) return;
+      taille = Math.max(11, taille - 0.5);
+      nom.style.fontSize = taille + 'px';
+    }
+  }
 
   // Les très grands textes remplissent la largeur ; les titres ne dépassent jamais.
   S.geant = function (el) {
@@ -774,6 +797,7 @@
     el.style.fontSize = Math.max(30, Math.min(max, 100 * lw * 0.98 / w)).toFixed(1) + 'px';
   };
   S.ajuster = function () {
+    ajusterMarque();
     document.querySelectorAll('.geant').forEach(S.geant);
     document.querySelectorAll('.v-mot').forEach(function (m) { if (m._ajuster) m._ajuster(); });
     document.querySelectorAll('.titre-section, .v-nom, .menu-lien').forEach(function (el) {

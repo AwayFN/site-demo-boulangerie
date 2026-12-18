@@ -143,6 +143,8 @@ html.menu-ouvert .entete { transform: none; }
 .marque { display: flex; align-items: center; gap: 10px; min-width: 0; color: inherit; text-decoration: none; }
 .marque-logo { width: 38px; height: 38px; object-fit: contain; border-radius: 8px; flex: none; }
 .marque-nom { font-size: 1.2rem; line-height: 1; white-space: nowrap; overflow: hidden; padding-block: .1em; }
+/* Nom trop long pour la place (petit téléphone, pastille « Ferme bientôt ») : il passe sur deux lignes, jamais coupé. */
+.marque-nom.sur-lignes { white-space: normal; text-wrap: balance; line-height: 1.04; }
 .entete-nav { display: none; }
 .entete-actions { margin-left: auto; display: flex; align-items: center; gap: 10px; flex: none; }
 /* État Ouvert / Fermé : seulement la palette (surface, bordure, icône d'accent, texte). */
