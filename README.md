@@ -6,7 +6,7 @@ Un panneau caché permet de tout changer en direct, et un mode présentation le 
 
 ## 👀 Voir le site en ligne
 
-[![Ouvrir le site](https://img.shields.io/badge/Ouvrir-le%20site%20en%20ligne-B4532A?style=for-the-badge&logo=googlechrome&logoColor=white)](https://awayfn.github.io/site-demo-boulangerie/)
+[![Ouvrir le site](https://img.shields.io/badge/Ouvrir-le%20site%20en%20ligne-A63D2A?style=for-the-badge&logo=googlechrome&logoColor=white)](https://awayfn.github.io/site-demo-boulangerie/)
 
 **Lien :** https://awayfn.github.io/site-demo-boulangerie/
 
@@ -52,8 +52,8 @@ Rubrique **Mes commerces** :
   Les couleurs, les animations et les catégories conseillées pour ce type sont proposées.
 - **Changer de commerce en 1 clic** : le menu en haut du panneau, ou le bouton **Ouvrir**.
 - **Dupliquer**, **Renommer**, **Supprimer** (un 2ᵉ clic confirme la suppression).
-- **Réinitialiser les 2 exemples** remet « Maison Brindille » (complet) et « Boulangerie du Marché » (presque vide)
-  comme au départ, sans toucher à tes autres commerces.
+- **Réinitialiser les 3 exemples** remet « Maison Brindille » (complet), « Sucre Glace » (pâtisserie, palette sombre)
+  et « Boulangerie du Marché » (presque vide) comme au départ, sans toucher à tes autres commerces.
 
 Les commerces sont enregistrés **dans le navigateur de l'appareil** : ils restent après la fermeture, mais ne passent pas
 tout seuls d'un appareil à l'autre. Pour ça, il y a l'export.
@@ -66,14 +66,27 @@ tout seuls d'un appareil à l'autre. Pour ça, il y a l'export.
 2. Sur l'autre appareil : **Mes commerces → Importer un commerce**, puis choisis le fichier.
    Si le commerce existe déjà, tu choisis **Remplacer par le fichier** ou **Garder les deux**.
 
+## 🎨 Les couleurs (palette fermée)
+
+Tout le site utilise **une seule palette**, réglée dans **Couleurs et style** : tu choisis 4 couleurs (fond, surface,
+texte, accent). Le texte posé sur l'accent (noir ou blanc) et les bordures se calculent tout seuls pour rester lisibles.
+Il n'y a aucune autre couleur dans le site.
+
+- **6 palettes prêtes** : Classique, Moderne (sombre), Sauge, Chocolat (sombre), Bordeaux, Ardoise.
+- **L'accent reste rare** : bouton Appeler, pastilles, badges, jour d'aujourd'hui dans les horaires.
+  Changer l'accent change tout le site d'un coup.
+- Ouvert, Fermé et Congés s'affichent dans la palette (fond, bordure, icône et texte), sans vert ni rose.
+
 ## 🎞️ Les 4 packs d'animation
 
 | Pack | L'ambiance |
 |---|---|
-| **Artisanal doux** | farine qui vole dans la lumière, photos qui respirent, apparitions douces |
-| **Luxe pâtisserie** | rideaux qui s'ouvrent, flous qui se dissipent, macaron qui tourne |
-| **Énergique moderne** | titres qui rebondissent, bandeaux qui se croisent, cartes qui sautent |
-| **Minimal premium** | fondus nets et rapides, presque rien ne bouge |
+| **Énergique** | effet waouh : le produit arrive en tournant, les lettres rebondissent |
+| **Luxe pâtisserie** | raffiné : le produit sort du flou, les lettres glissent lentement |
+| **Artisanal doux** | chaleureux : le produit se pose avec un petit rebond |
+| **Minimal premium** | sobre : fondus rapides et propres |
+
+Les animations se jouent à l'arrivée et au défilement, puis le site reste calme : **rien ne bouge tout seul en boucle**.
 
 Pour chaque pack : intensité (faible, normale, forte), vitesse, et un interrupteur pour l'accueil, les titres,
 les produits, la galerie et les boutons. Si le téléphone du visiteur demande moins d'animations, le site devient calme
@@ -81,15 +94,16 @@ sans rien perdre ; le visiteur peut aussi toucher **Réduire les animations** en
 
 ## 📱 Pensé d'abord pour le téléphone
 
-- **Appeler**, **Voir les produits** et **Itinéraire** sont visibles dès l'arrivée, puis dans une barre en bas de l'écran.
-- Les catégories et la vitrine se font glisser au doigt ; rien ne dépend du survol de la souris.
+- **Appeler**, **La carte** et **Itinéraire** sont visibles dès l'arrivée, dans une barre en bas de l'écran.
+  Un espace est gardé sous la page : la barre ne cache jamais rien, et l'adresse reste visible tout en bas.
+- La vitrine de l'accueil se fait glisser au doigt, les catégories passent sur deux lignes ; rien ne dépend du survol de la souris.
 - Pas de défilement de côté, pas de texte coupé, gros boutons faciles à toucher.
 
 ## ℹ️ Bon à savoir
 
-- Les deux commerces d'exemple sont **fictifs** : noms, adresses, téléphones (numéros réservés à la fiction),
+- Les trois commerces d'exemple sont **fictifs** : noms, adresses, téléphones (numéros réservés à la fiction),
   prix et avis sont des exemples. Le bas du site l'indique (« Site de démonstration : commerce fictif »),
-  une ligne qui se décoche dans **Textes**.
+  une ligne qui se décoche dans **Textes** et qui se cache toute seule en mode présentation.
 - Pour un vrai commerce, n'écris que de **vrais** avis, de vraies notes et de vrais chiffres, et remplis les **mentions légales**.
 - **Photos d'exemple :** Pexels (licence Pexels). **Polices intégrées :** Archivo et Bodoni Moda (licence SIL Open Font,
   voir `polices/LICENCE.txt`). Les autres polices viennent de Bunny Fonts quand Internet est là ; sinon une police proche s'affiche.

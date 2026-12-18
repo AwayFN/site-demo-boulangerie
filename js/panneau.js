@@ -281,8 +281,6 @@
       c.style.theme = th.id;
       c.style.mode = th.mode;
       c.style.couleurs = u.clone(th.couleurs);
-      c.style.degrade.de = th.couleurs.principale;
-      c.style.degrade.vers = th.couleurs.secondaire;
       c.style.policeTitres = th.titres;
       c.style.policeTextes = th.textes;
     }, { style: true });
@@ -292,8 +290,7 @@
     if (sombre === u.estSombre(co.fond)) return;
     var f = co.fond;
     co.fond = co.texte; co.texte = f;
-    co.cartes = sombre ? u.melange(co.fond, '#ffffff', 0.06) : u.melange(co.fond, '#ffffff', 0.6);
-    if (u.contraste(co.boutons, co.fond) < 3) co.boutons = co.texte;
+    co.surface = u.melange(co.fond, co.texte, sombre ? 0.08 : 0.06);
     C().style.mode = sombre ? 'sombre' : 'clair';
   }
 
@@ -324,7 +321,7 @@
         texteC('Nom du commerce', 'identite.nom', { exemple: 'Maison Brindille', apres: function () { P.majListe(); } }),
         texteC('Slogan', 'identite.slogan', { exemple: 'Boulangerie · Pâtisserie depuis 2014' }),
         texteC('Phrase d’accroche', 'identite.accroche', { multi: true, aide: 'Affichée sous le grand titre de l’accueil.' }),
-        texteC('Spécialité', 'identite.specialite', { exemple: 'Pain au levain', aide: 'Écrite sur le macaron qui tourne (packs Luxe et Énergique, sur ordinateur).' }),
+        texteC('Spécialité', 'identite.specialite', { exemple: 'Pain au levain', aide: 'Écrite sur le macaron de l’accueil quand le texte du macaron (page Textes) est vide.' }),
         texteC('Ville', 'identite.ville', { exemple: 'Tours' })
       ]),
       groupe('Logo et onglet', [
@@ -338,19 +335,20 @@
   var boiteContraste = null;
   function majContraste() {
     if (!boiteContraste || !document.body.contains(boiteContraste)) return;
-    var co = C().style.couleurs;
-    var l = [['Textes sur le fond', co.texte, co.fond, 4.5], ['Textes sur les cartes', co.texte, co.cartes, 4.5], ['Couleur principale sur le fond (titres)', co.principale, co.fond, 3]];
+    var co = C().style.couleurs, pal = BD.site.palette(C());
+    var l = [['Texte sur le fond', co.texte, co.fond, 4.5], ['Texte sur la surface', co.texte, co.surface, 4.5],
+      ['Accent sur le fond (pastilles, icônes)', co.accent, co.fond, 3], ['Texte sur l’accent (calculé : ' + (pal.surAccent === '#ffffff' ? 'blanc' : 'foncé') + ')', pal.surAccent, co.accent, 4.5]];
     boiteContraste.innerHTML = '';
     l.forEach(function (x) {
       var r = u.contraste(x[1], x[2]), ok = r >= x[3];
-      boiteContraste.appendChild(h('p', { class: ok ? 'ok' : 'alerte', text: (ok ? '✓ ' : '⚠ ') + x[0] + ' : ' + r.toFixed(1).replace('.', ',') + ' pour 1' + (ok ? '' : ' (trop faible, corrigé automatiquement sur le site)') }));
+      boiteContraste.appendChild(h('p', { class: ok ? 'ok' : 'alerte', text: (ok ? '✓ ' : '⚠ ') + x[0] + ' : ' + r.toFixed(1).replace('.', ',') + ' pour 1' + (ok ? '' : ' (faible : choisissez une couleur plus contrastée)') }));
     });
   }
   function pStyle() {
     var themes = h('div', { class: 'pn-themes' }, BD.THEMES.map(function (th) {
       var co = th.couleurs;
       return h('button', { type: 'button', class: 'pn-theme' + (C().style.theme === th.id ? ' actif' : ''), onclick: function () { appliquerTheme(th.id); afficher('style'); } }, [
-        h('span', { class: 'pn-theme-pastilles', html: [co.fond, co.principale, co.secondaire, co.texte].map(function (x) { return '<i style="background:' + x + '"></i>'; }).join('') }),
+        h('span', { class: 'pn-theme-pastilles', html: [co.fond, co.surface, co.texte, co.accent].map(function (x) { return '<i style="background:' + x + '"></i>'; }).join('') }),
         h('span', { text: th.nom })
       ]);
     }));
@@ -360,19 +358,15 @@
     var textes = BD.POLICES.filter(function (p) { return p.texte; }).map(function (p) { return [p.id, p.nom]; });
     var g = chemin('style.arrondiBoutons');
     return [
-      groupe('Thèmes prêts à l’emploi', [themes, aide('Un clic change toutes les couleurs et les polices. Vous pouvez ensuite tout retoucher.')]),
+      groupe('Palettes prêtes à l’emploi', [themes, aide('Un clic change les quatre couleurs et les polices. Vous pouvez ensuite tout retoucher.')]),
       groupe('Couleurs', [
         bascule('Mode sombre', function () { return u.estSombre(C().style.couleurs.fond); }, inverserMode, { style: true, apres: function () { afficher('style'); } }),
-        couleurC('Couleur principale', 'style.couleurs.principale'),
-        couleurC('Couleur secondaire', 'style.couleurs.secondaire'),
         couleurC('Fond', 'style.couleurs.fond'),
-        couleurC('Textes', 'style.couleurs.texte'),
-        couleurC('Boutons', 'style.couleurs.boutons'),
-        couleurC('Cartes (avis, infos)', 'style.couleurs.cartes'),
-        boiteContraste,
-        basculeC('Dégradé sur les boutons', 'style.degrade.actif', { style: true }),
-        couleurC('Dégradé : début', 'style.degrade.de'),
-        couleurC('Dégradé : fin', 'style.degrade.vers')
+        couleurC('Surface (bandes, encadrés, cartes)', 'style.couleurs.surface'),
+        couleurC('Texte', 'style.couleurs.texte'),
+        couleurC('Accent (bouton Appeler, pastilles, badges, jour actuel)', 'style.couleurs.accent'),
+        aide('Le texte posé sur l’accent (noir ou blanc) et les bordures sont calculés tout seuls. Le site n’utilise aucune autre couleur : gardez l’accent pour ce qui doit attirer l’œil.'),
+        boiteContraste
       ]),
       groupe('Polices', [
         choixC('Police des titres', 'style.policeTitres', titres, { style: true }),
@@ -385,7 +379,6 @@
         curseur('Arrondi des cartes et photos', function () { return C().style.arrondiCartes; }, function (v) { C().style.arrondiCartes = v; }, 0, 40, 1, function (v) { return Math.round(v) + ' px'; }, { style: true }),
         choixC('Forme des photos', 'style.formePhotos', [['arche', 'En arche (signature)'], ['arrondi', 'Arrondies'], ['droit', 'Droites']], { style: true }),
         choixC('Filtre des photos', 'style.filtrePhotos', [['aucun', 'Aucun'], ['chaud', 'Chaleureux'], ['doux', 'Doux'], ['contraste', 'Contrasté'], ['noir-blanc', 'Noir et blanc']], { style: true }),
-        basculeC('Grain léger (effet papier)', 'style.grain', { style: true }),
         choixC('Présentation des produits', 'style.presentationProduits', [['auto', 'Automatique (selon les photos)'], ['liste', 'Liste façon ardoise'], ['grille', 'Grille avec photos']])
       ])
     ];
@@ -404,18 +397,18 @@
       groupe('Réglages', [
         segment('Intensité', ch('intensite').get, ch('intensite').set, [['faible', 'Faible'], ['normale', 'Normale'], ['forte', 'Forte']], { rejouer: true }),
         curseur('Vitesse', ch('vitesse').get, ch('vitesse').set, 0.5, 1.5, 0.1, function (v) { return v < 0.85 ? 'lente' : v > 1.15 ? 'rapide' : 'normale'; }, { style: true }),
-        basculeC('Accueil (photo, étiquette, farine)', 'animations.hero', { rejouer: true }),
+        basculeC('Accueil (produit et grandes lettres)', 'animations.hero', { rejouer: true }),
         basculeC('Apparition des titres', 'animations.titres', { rejouer: true }),
         basculeC('Produits et cartes', 'animations.produits', { rejouer: true }),
         basculeC('Galerie et photos', 'animations.galerie', { rejouer: true }),
         basculeC('Effets des boutons', 'animations.boutons')
       ]),
       groupe('Décor', [
-        basculeC('Étiquette « Ouvert / Fermé » suspendue', 'options.etiquette', { aide: 'Affichée si les horaires sont remplis. On peut la tirer vers le bas.' }),
-        basculeC('Macaron qui tourne', 'options.macaron', { aide: 'Sur ordinateur, avec les packs Luxe et Énergique.' })
+        basculeC('Pastille « Ouvert / Fermé » en haut', 'options.etiquette', { aide: 'Affichée si les horaires sont remplis.' }),
+        basculeC('Macaron sur l’accueil', 'options.macaron', { aide: 'Un rond de la couleur d’accent avec le texte du macaron. Il ne tourne pas.' })
       ]),
       btn('Rejouer les animations', function () { BD.anim.rejouer(); }, 'pn-btn-fort pn-large'),
-      aide('Les visiteurs qui ont demandé à leur téléphone de réduire les animations voient une version calme, sans rien perdre.')
+      aide('Rien ne bouge en boucle : les animations se jouent une fois, au défilement ou quand on touche. Les visiteurs qui ont demandé à leur téléphone de réduire les animations voient une version calme, sans rien perdre.')
     ];
   }
 
@@ -504,7 +497,7 @@
 
   function pTextes() {
     var t = function (label, k, o) { return texteC(label, 'textes.' + k, o); };
-    var etoile = 'Astuce : un mot entre *étoiles* s’écrit en italique de couleur. Laisser vide = rien ne s’affiche.';
+    var etoile = 'Astuce : un mot entre *étoiles* s’écrit dans la couleur d’accent (à garder rare). Laisser vide = rien ne s’affiche.';
     var recit = liste({
       items: function () { return C().recit; },
       nouveau: function () { return { id: u.id('r'), photo: null, mot: 'Nouveau.', phrase: '' }; },
@@ -533,7 +526,7 @@
       aide(etoile),
       groupe('Accueil', [t('Grand titre', 'heroTitre', { multi: true, lignes: 2, aide: 'Vide = le nom du commerce.' }), t('Sous-titre', 'heroSousTitre', { multi: true, aide: 'Vide = la phrase d’accroche.' })]),
       groupe('Boutons', [t('Voir les produits', 'boutonProduits'), t('Appeler', 'boutonAppeler'), t('Itinéraire', 'boutonItineraire'), t('Commander', 'boutonCommander'), t('Réserver', 'boutonReserver')], false),
-      groupe('Bandeau défilant', [t('Texte du bandeau', 'bandeau', { multi: true, aide: 'Séparez les morceaux avec ✦ ou un retour à la ligne.' })], false),
+      groupe('Bandeau (une ligne fixe sous l’accueil)', [t('Texte du bandeau', 'bandeau', { multi: true, aide: 'Séparez les morceaux avec ✦ ou un retour à la ligne. Vide = pas de bandeau. Évitez de répéter la phrase d’accroche.' })], false),
       groupe('Spécialités (la vitrine)', [t('Titre', 'specialitesTitre'), t('Petit texte', 'specialitesIntro', { multi: true }), aide('Les produits affichés ici se choisissent dans Produits : « Mettre en avant sur l’accueil ».')], false),
       groupe('Le geste (récit au défilement)', [recit], false),
       groupe('Catégories et carte', [t('Titre des catégories', 'categoriesTitre'), t('Titre de la carte', 'produitsTitre'), t('Petit texte de la carte', 'produitsIntro', { multi: true })], false),
@@ -607,13 +600,6 @@
         var badges = h('div', { class: 'pn-badges' }, BD.BADGES.map(function (b) {
           return bascule(b.nom, function () { return p.badges[b.id]; }, function (v) { p.badges[b.id] = v; });
         }));
-        var zoneCouleur = h('div');
-        function dessinerCouleur() {
-          zoneCouleur.innerHTML = '';
-          zoneCouleur.appendChild(bascule('Couleur de fond choisie à la main', function () { return u.couleurValide(p.couleur); }, function (v) { p.couleur = v ? '#e7cfa2' : ''; }, { apres: dessinerCouleur, aide: 'Sinon, une couleur du thème est prise.' }));
-          if (u.couleurValide(p.couleur)) zoneCouleur.appendChild(couleur('Couleur de fond dans la vitrine', function () { return p.couleur; }, function (v) { p.couleur = v; }, {}));
-        }
-        dessinerCouleur();
         return [
           texteIt('Nom', p, 'nom', maj, { exemple: 'Croissant au beurre' }),
           choix('Catégorie', function () { return p.categorie || ''; }, function (v) { p.categorie = v; }, [['', 'Sans catégorie']].concat(C().categories.map(function (k) { return [k.id, k.nom || 'Sans nom']; }))),
@@ -627,8 +613,7 @@
           texteIt('Ingrédients', p, 'ingredients', maj, { multi: true, lignes: 2 }),
           texteIt('Allergènes', p, 'allergenes', maj, { exemple: 'Gluten, lait, œufs' }),
           h('p', { class: 'pn-label', text: 'Badges' }), badges,
-          bascule('Mettre en avant sur l’accueil (la vitrine)', function () { return p.vitrine; }, function (v) { p.vitrine = v; }, { apres: maj }),
-          zoneCouleur
+          bascule('Mettre en avant sur l’accueil (la vitrine)', function () { return p.vitrine; }, function (v) { p.vitrine = v; }, { apres: maj })
         ];
       }
     });
@@ -866,8 +851,8 @@
         fichier, zoneImport
       ]),
       groupe('Démonstration', [
-        aide('Remet « Maison Brindille » (complet) et « Boulangerie du Marché » (presque vide) comme au départ. Vos autres commerces ne bougent pas.'),
-        boutonSupprimer(function () { app.reinitialiserDemo().then(function () { P.majListe(); dessiner(); }); }, 'Réinitialiser les 2 exemples')
+        aide('Remet « Maison Brindille » (complet), « Boulangerie du Marché » (presque vide) et « Sucre Glace » (palette Moderne) comme au départ. Vos autres commerces ne bougent pas.'),
+        boutonSupprimer(function () { app.reinitialiserDemo().then(function () { P.majListe(); dessiner(); }); }, 'Réinitialiser les ' + BD.DEMOS.length + ' exemples')
       ], false)
     ];
   }
@@ -990,6 +975,7 @@
     if (!el) return;
     el.hidden = true;
     document.documentElement.classList.remove('panneau-ouvert');
+    if (BD.site && BD.site.mesurer) BD.site.mesurer();
     var b = document.getElementById('bouton-reglages');
     b.setAttribute('aria-expanded', 'false');
     if (!sansFocus) b.focus();

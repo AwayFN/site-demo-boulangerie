@@ -36,7 +36,7 @@
   var minuteurSauve = null, minuteurRendu = null;
   function etat(e) { if (BD.panneau && BD.panneau.etat) BD.panneau.etat(e); }
   function cacheStyle() {
-    try { localStorage.setItem('bd-style-cache', JSON.stringify({ fond: c.style.couleurs.fond, texte: c.style.couleurs.texte })); } catch (e) { /* rien */ }
+    try { var p = BD.site.palette(c); localStorage.setItem('bd-style-cache', JSON.stringify({ fond: p.fond, texte: p.texte })); } catch (e) { /* rien */ }
   }
   function sauver() {
     minuteurSauve = null;
@@ -136,10 +136,10 @@
     return S.ecrire(x).then(function () { return A.ouvrir(x.id, true); }).then(function () { toast('« ' + x.identite.nom + ' » est importé et affiché.'); });
   };
   A.reinitialiserDemo = function () {
-    var cible = c && c.id === 'demo-simple' ? 'demo-simple' : 'demo-complet';
+    var cible = c && BD.DEMOS.some(function (d) { return d.id === c.id; }) ? c.id : 'demo-complet';
     clearTimeout(minuteurSauve); minuteurSauve = null;
-    return Promise.all([S.ecrire(BD.demoComplet()), S.ecrire(BD.demoSimple())]).then(function () { return A.ouvrir(cible, true); })
-      .then(function () { toast('Les deux commerces d’exemple sont remis comme au départ.'); });
+    return Promise.all(BD.DEMOS.map(function (d) { return S.ecrire(d.f()); })).then(function () { return A.ouvrir(cible, true); })
+      .then(function () { toast('Les ' + BD.DEMOS.length + ' commerces d’exemple sont remis comme au départ.'); });
   };
 
   /* ---------- Mode présentation ---------- */
@@ -210,14 +210,32 @@
     if (params.has('reglages') || location.hash === '#reglages') sortirPresentation();
     if (S.mode === 'memoire') toast('Attention : ce navigateur n’autorise pas l’enregistrement. Les changements seront perdus à la fermeture.', 7000);
   }
-  S.init().then(function () { return S.lister(); }).then(function (l) {
-    var travaux = [];
-    if (!l.length || S.reglage('demos') !== '1') {
-      if (!l.some(function (x) { return x.id === 'demo-complet'; })) travaux.push(S.ecrire(BD.demoComplet()));
-      if (!l.some(function (x) { return x.id === 'demo-simple'; })) travaux.push(S.ecrire(BD.demoSimple()));
-    }
-    return Promise.all(travaux).then(function () { S.reglage('demos', '1'); });
-  }).then(function () {
+  // Exemples : écrits à la première visite. Passage à la version 2 : les exemples de la version 1 sont remplacés ;
+  // s'ils avaient été modifiés, une copie « (v1) » est gardée pour ne rien perdre.
+  function preparerExemples(tous) {
+    var parId = {}, travaux = [];
+    tous.forEach(function (x) { parId[x.id] = x; });
+    var premiere = !tous.length || S.reglage('demos') !== '1';
+    // Version 3 (palette fermée) : les exemples d'avant sont remplacés ; un exemple retouché est d'abord gardé en copie.
+    var passage = S.reglage('demos-v3') !== '1';
+    if (!premiere && !passage) return Promise.resolve();
+    BD.DEMOS.forEach(function (d) {
+      var ancien = parId[d.id];
+      if (!ancien) { travaux.push(S.ecrire(d.f())); return; }
+      if ((ancien.version || 1) >= BD.VERSION) return;
+      var modifie = Date.parse(ancien.modifie) - Date.parse(ancien.cree) > 5000;
+      if (modifie) {
+        var copie = u.clone(ancien);
+        copie.id = u.id('c');
+        copie.demo = false;
+        copie.identite.nom = (copie.identite.nom || 'Commerce') + ' (ancienne version)';
+        travaux.push(S.ecrire(copie));
+      }
+      travaux.push(S.ecrire(d.f()));
+    });
+    return Promise.all(travaux).then(function () { S.reglage('demos', '1'); S.reglage('demos-v2', '1'); S.reglage('demos-v3', '1'); });
+  }
+  S.init().then(function () { return S.tous(); }).then(preparerExemples).then(function () {
     var voulu = params.get('commerce') || S.reglage('actif') || 'demo-complet';
     return S.lire(voulu).then(function (x) { return x || S.lire('demo-complet'); })
       .then(function (x) { return x || S.lister().then(function (l) { return l.length ? S.lire(l[0].id) : null; }); });
