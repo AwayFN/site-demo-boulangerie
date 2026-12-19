@@ -200,6 +200,29 @@
   document.addEventListener('visibilitychange', function () { if (document.hidden) vider(); });
   window.addEventListener('pagehide', function () { vider(); });
 
+  /* ---------- Toujours la dernière version ----------
+     Le téléphone peut garder une ancienne page en mémoire (onglet resté ouvert, page gardée 10 minutes).
+     Le site compare son numéro avec celui en ligne et se recharge une seule fois s'il est dépassé. */
+  (function () {
+    if (!/^https?:$/.test(location.protocol) || !window.fetch || window.parent !== window) return;
+    var moi = document.querySelector('script[src*="js/app.js?v="]'), dernier = 0;
+    var version = moi && (moi.getAttribute('src').match(/v=([\d.]+)/) || [])[1];
+    if (!version) return;
+    function verifier() {
+      if (Date.now() - dernier < 60000 || document.documentElement.classList.contains('panneau-ouvert')) return;
+      dernier = Date.now();
+      fetch(location.pathname + '?maj=' + dernier, { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (t) {
+        var v = (t.match(/js\/app\.js\?v=([\d.]+)/) || [])[1], essai = null;
+        if (!v || v === version) return;
+        try { essai = sessionStorage.getItem('bd-maj'); if (essai !== v) sessionStorage.setItem('bd-maj', v); } catch (e) { return; }
+        if (essai !== v) location.reload();
+      }).catch(function () {});
+    }
+    window.addEventListener('load', function () { setTimeout(verifier, 600); });
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) verifier(); });
+    window.addEventListener('pageshow', function (ev) { if (ev.persisted) verifier(); });
+  })();
+
   /* ---------- Démarrage ---------- */
   function demarrer(x) {
     c = BD.normaliser(x);

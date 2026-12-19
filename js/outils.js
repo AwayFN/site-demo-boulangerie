@@ -14,6 +14,7 @@ window.BD = window.BD || {};
   u.fmt = function (s) {
     var t = u.echapper(s).trim();
     t = t.replace(/\*([^*]+)\*/g, '<em class="accent">$1</em>').replace(/\*/g, '');
+    t = t.replace(/ ([!?:;»€%])/g, '\u00a0$1').replace(/« /g, '«\u00a0');
     return t.replace(/\r?\n/g, '<br>');
   };
   u.brut = function (s) { return String(s == null ? '' : s).replace(/\*/g, '').replace(/\s+/g, ' ').trim(); };

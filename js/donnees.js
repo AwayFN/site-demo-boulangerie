@@ -5,9 +5,9 @@
   BD.FORMAT = 'site-demo-boulangerie';
   BD.VERSION = 3;
   // Édition des commerces d'exemple : à augmenter quand leurs textes ou leurs photos changent.
-  BD.EDITION_EXEMPLES = 7;
+  BD.EDITION_EXEMPLES = 8;
   // Version des photos fournies : à augmenter quand une photo est remplacée sous le même nom.
-  BD.VERSION_PHOTOS = '2.4';
+  BD.VERSION_PHOTOS = '2.5';
   BD.ADRESSE_EN_LIGNE = 'https://awayfn.github.io/site-demo-boulangerie/';
 
   /* ---------- Types de commerces ---------- */
@@ -134,7 +134,7 @@
     { nom: 'Click and collect', texte: 'Commandez à l’avance, votre commande vous attend en boutique.' }
   ];
 
-  /* Photos fournies avec le site (libres de droits, Pexels).
+  /* Photos fournies avec le site (libres de droits, Pexels et Unsplash).
      « detoure » : produit sans fond, posé sur le fond de l'accueil. */
   BD.BIBLIOTHEQUE = [
     { src: 'images/produits/croissant.webp', nom: 'Croissant (sans fond)', detoure: true },
@@ -151,6 +151,11 @@
     { src: 'images/demo/baguette.webp', nom: 'Baguettes' }, { src: 'images/demo/boule.webp', nom: 'Boule au levain' },
     { src: 'images/demo/croissant.webp', nom: 'Croissants' }, { src: 'images/demo/pain-chocolat.webp', nom: 'Pains au chocolat' },
     { src: 'images/demo/brioche.webp', nom: 'Brioche tressée' }, { src: 'images/demo/buche.webp', nom: 'Bûche' },
+    { src: 'images/demo/buche-chocolat.webp', nom: 'Tranche de bûche' }, { src: 'images/demo/cereales.webp', nom: 'Pain aux céréales' },
+    { src: 'images/demo/seigle.webp', nom: 'Pain de seigle' }, { src: 'images/demo/chausson.webp', nom: 'Chaussons aux pommes' },
+    { src: 'images/demo/eclair.webp', nom: 'Éclair au café' }, { src: 'images/demo/flan.webp', nom: 'Flan pâtissier' },
+    { src: 'images/demo/tarte-citron.webp', nom: 'Tarte au citron meringuée' }, { src: 'images/demo/macarons-coffret.webp', nom: 'Coffret de macarons' },
+    { src: 'images/demo/formule.webp', nom: 'Sandwich et boisson' },
     { src: 'images/demo/sandwich.webp', nom: 'Sandwich' },
     { src: 'images/demo/petrin.webp', nom: 'Pétrissage' }, { src: 'images/demo/four.webp', nom: 'Four à bois' },
     { src: 'images/demo/farine.webp', nom: 'Farine' }, { src: 'images/demo/croissants-comptoir.webp', nom: 'Comptoir' }
@@ -381,7 +386,7 @@
     t.produitsIntro = 'Les prix sont ceux de la boutique. La carte change avec les saisons.';
     t.vedetteTitre = 'La baguette de tradition.';
     t.vedettePhrase = 'Celle qu’on entame avant même d’être rentré.';
-    t.vedetteTexte = 'Une croûte qui craque, une mie crème bien ouverte, et ce bon goût de pain qui donne envie d’y revenir.';
+    t.vedetteTexte = 'À déguster avec plaisir !';
     t.vedettePoints = 'Faite sur place ✦ Sans additif';
     t.histoireTitre = 'Une affaire de famille';
     t.histoireTexte = 'Julien et Clara ont repris le fournil par passion. Chaque jour, les mêmes gestes, le même soin, et toujours ce petit bonheur de voir une fournée sortir bien dorée.\n\nLe reste, c’est l’expérience : sentir une pâte, écouter une croûte, goûter, recommencer. Et ne mettre en vitrine que ce qu’on a envie de manger soi-même.';
@@ -390,7 +395,7 @@
     t.servicesIntro = 'Pour vos fêtes, vos réunions et vos midis pressés.';
     t.contactTitre = 'À tout à l’heure.';
     t.contactTexte = 'Commandez la veille pour être sûr d’avoir votre pain.';
-    t.mentionsLegales = 'Site de démonstration. Maison Brindille est un commerce fictif : nom, adresse, téléphone, prix et avis sont des exemples. Photos et films : Pexels (licence Pexels).';
+    t.mentionsLegales = 'Site de démonstration. Maison Brindille est un commerce fictif : nom, adresse, téléphone, prix et avis sont des exemples. Photos et films : Pexels et Unsplash (licences gratuites).';
     c.annonces = [{ id: 'ann1', texte: 'Nouveau : la brioche du week-end', actif: true, du: '', au: '' }];
     c.recit = [
       { id: 'r1', film: 'petrin', photo: photo('images/demo/petrin.webp', 46, 50, 1, 'Mains qui pétrissent la pâte'), mot: 'La passion', phrase: 'Notre équipe de passionnés façonne avec exigence tous nos produits dans notre fournil.' },
@@ -409,23 +414,23 @@
       { id: 'cat-snack', nom: 'Snacking', description: 'Sandwichs et formules, de 11 h 30 à 14 h.', photo: photo('images/demo/sandwich.webp'), visible: true }
     ];
     c.produits = [
-      prod('cat-vien', 'Croissant', '1,20', { photo: photo('images/produits/croissant.webp', 50, 50, 1, 'Croissant doré et brillant, au feuilletage bien marqué'), desc: 'Il croustille, il fond, il laisse des miettes partout. C’est bon signe.', ingr: 'Farine de blé, beurre, lait, œufs, sucre, sel, levure.', allerg: 'Gluten, lait, œufs.', populaire: true, vitrine: true, geant: 'Croissant' }),
+      prod('cat-vien', 'Croissant', '1,20', { photo: photo('images/produits/croissant.webp', 50, 50, 1, 'Croissant doré et feuilleté, en forme de croissant de lune'), desc: 'Il croustille, il fond, il laisse des miettes partout. C’est bon signe.', ingr: 'Farine de blé, beurre, lait, œufs, sucre, sel, levure.', allerg: 'Gluten, lait, œufs.', populaire: true, vitrine: true, geant: 'Croissant' }),
       prod('cat-vien', 'Pain au chocolat', '1,40', { photo: photo('images/produits/pain-chocolat.webp', 50, 50, 1, 'Pain au chocolat bien feuilleté, avec ses deux barres de chocolat'), ancien: '1,50', desc: 'Un feuilletage qui craque et un cœur de chocolat noir.', allerg: 'Gluten, lait, œufs, soja.', promo: true, vitrine: true, geant: 'Chocolat' }),
       prod('cat-pains', 'Baguette de tradition', '1,30', { photo: photo('images/produits/baguette.webp', 50, 50, 1, 'Baguette de tradition aux grignes bien ouvertes'), format: '250 g', desc: 'Une croûte qui chante, une mie crème et bien alvéolée.', ingr: 'Farine de blé, eau, levain, sel.', allerg: 'Gluten.', specialite: true, maison: true, vitrine: true, geant: 'Tradition' }),
       prod('cat-pat', 'Tartelette aux fraises', '3,90', { photo: photo('images/produits/tartelette.webp', 50, 50, 1, 'Tartelette garnie de grosses fraises brillantes'), desc: 'Un sablé doré, une crème onctueuse et des fraises bien juteuses.', allerg: 'Gluten, lait, œufs.', nouveau: true, vitrine: true, geant: 'Tartelette' }),
       prod('cat-vien', 'Croissant aux amandes', '2,10', { photo: photo('images/produits/croissant-amande.webp', 50, 50, 1, 'Croissant aux amandes effilées'), desc: 'Une crème d’amande généreuse et des amandes bien grillées.', allerg: 'Gluten, lait, œufs, fruits à coque.', maison: true, vitrine: true, geant: 'Amandes' }),
       prod('cat-pains', 'Pain au levain', '4,80', { photo: photo('images/produits/pain-levain.webp', 50, 50, 1, 'Pain au levain coupé, la mie bien alvéolée'), format: '800 g', desc: 'Une croûte épaisse, une mie ouverte et parfumée.', ingr: 'Farines de blé et de seigle, eau, levain, sel.', allerg: 'Gluten.', maison: true, vitrine: true, geant: 'Au levain' }),
-      prod('cat-pains', 'Pain aux céréales', '3,20', { format: '400 g', desc: 'Lin, tournesol, sésame et pavot.', allerg: 'Gluten, sésame.', populaire: true }),
-      prod('cat-pains', 'Pain de seigle', '3,60', { format: '500 g', desc: 'Le compagnon des huîtres et du fromage.', allerg: 'Gluten.', rupture: true }),
+      prod('cat-pains', 'Pain aux céréales', '3,20', { photo: photo('images/demo/cereales.webp', 50, 50, 1, 'Pain couvert de graines de sésame et de pavot'), format: '400 g', desc: 'Lin, tournesol, sésame et pavot.', allerg: 'Gluten, sésame.', populaire: true }),
+      prod('cat-pains', 'Pain de seigle', '3,60', { photo: photo('images/demo/seigle.webp', 50, 50, 1, 'Pain de seigle coupé, la croûte dorée et la mie brune'), format: '500 g', desc: 'Le compagnon des huîtres et du fromage.', allerg: 'Gluten.', rupture: true }),
       prod('cat-vien', 'Brioche tressée', '6,50', { photo: photo('images/demo/brioche.webp', 42, 50, 1, 'Brioche tressée bien dorée'), format: '6 parts', desc: 'Moelleuse, filante, avec ses grains de sucre. Le week-end.', allerg: 'Gluten, lait, œufs.', nouveau: true, maison: true }),
-      prod('cat-vien', 'Chausson aux pommes', '1,90', { desc: 'Compote maison de pommes de Touraine.', allerg: 'Gluten, lait.' }),
-      prod('cat-pat', 'Bûche chocolat-vanille', '32', { photo: photo('images/demo/buche.webp', 66, 52, 1, 'Bûche au chocolat'), format: '6 à 8 parts', desc: 'Biscuit cacao roulé, crème vanille de Madagascar. Sur commande.', allerg: 'Gluten, lait, œufs.' }),
-      prod('cat-pat', 'Tarte au citron meringuée', '3,90', { format: 'la part', desc: 'Pâte sablée, crème citron vive, meringue italienne.', allerg: 'Gluten, lait, œufs.', populaire: true }),
-      prod('cat-pat', 'Éclair au café', '3,20', { desc: 'Crème pâtissière au café torréfié à Tours.', allerg: 'Gluten, lait, œufs.' }),
-      prod('cat-pat', 'Flan pâtissier', '2,90', { format: 'la part', desc: 'Vanille bourbon, pâte feuilletée maison.', allerg: 'Gluten, lait, œufs.', maison: true }),
+      prod('cat-vien', 'Chausson aux pommes', '1,90', { photo: photo('images/demo/chausson.webp', 50, 50, 1, 'Chaussons aux pommes dorés et brillants'), desc: 'Compote maison de pommes de Touraine.', allerg: 'Gluten, lait.' }),
+      prod('cat-pat', 'Bûche chocolat-vanille', '32', { photo: photo('images/demo/buche-chocolat.webp', 50, 50, 1, 'Tranche de bûche au chocolat, roulée avec une crème à la vanille'), format: '6 à 8 parts', desc: 'Biscuit cacao roulé, crème vanille de Madagascar. Sur commande.', allerg: 'Gluten, lait, œufs.' }),
+      prod('cat-pat', 'Tarte au citron meringuée', '3,90', { photo: photo('images/demo/tarte-citron.webp', 50, 50, 1, 'Tarte au citron couverte de meringue dorée'), format: 'la part', desc: 'Pâte sablée, crème citron vive, meringue italienne.', allerg: 'Gluten, lait, œufs.', populaire: true }),
+      prod('cat-pat', 'Éclair au café', '3,20', { photo: photo('images/demo/eclair.webp', 50, 50, 1, 'Éclair au café au glaçage lisse, avec un grain de café'), desc: 'Crème pâtissière au café torréfié à Tours.', allerg: 'Gluten, lait, œufs.' }),
+      prod('cat-pat', 'Flan pâtissier', '2,90', { photo: photo('images/demo/flan.webp', 50, 50, 1, 'Part de flan pâtissier à la vanille, bien dorée sur le dessus'), format: 'la part', desc: 'Vanille Bourbon, pâte feuilletée maison.', allerg: 'Gluten, lait, œufs.', maison: true }),
       prod('cat-snack', 'Sandwich jambon-fromage', '5,50', { photo: photo('images/demo/sandwich.webp', 45, 45, 1, 'Sandwich au jambon dans un pain à la mie bien ouverte'), desc: 'Dans notre pain croustillant, et bien garni.', allerg: 'Gluten, lait.' }),
       prod('cat-snack', 'Cookie aux pépites', '2,50', { photo: photo('images/produits/cookie.webp', 50, 50, 1, 'Cookie aux pépites de chocolat'), desc: 'Croustillant dehors, fondant dedans.', allerg: 'Gluten, lait, œufs, soja.' }),
-      prod('cat-snack', 'Formule midi', '9,50', { desc: 'Un sandwich, une boisson et une pâtisserie au choix.' })
+      prod('cat-snack', 'Formule midi', '9,50', { photo: photo('images/demo/formule.webp', 50, 50, 1, 'Sandwich garni et boisson fraîche'), desc: 'Un sandwich, une boisson et une pâtisserie au choix.' })
     ];
     c.services = [
       { id: 's1', nom: 'Gâteaux personnalisés', texte: 'Anniversaires, baptêmes, mariages : on dessine votre gâteau avec vous.', visible: true },
@@ -461,15 +466,15 @@
     c.categories = [];
     c.produits = [
       prod('', 'Baguette de tradition', '1,20', { photo: photo('images/produits/baguette.webp', 50, 50, 1, 'Baguette de tradition aux grignes bien ouvertes'), vitrine: true, geant: 'Tradition' }),
-      prod('', 'Pain de campagne', '3,40'),
-      prod('', 'Croissant', '1,10', { photo: photo('images/produits/croissant.webp', 50, 50, 1, 'Croissant doré et brillant, au feuilletage bien marqué'), vitrine: true }),
+      prod('', 'Pain de campagne', '3,40', { photo: photo('images/demo/boule.webp', 50, 50, 1, 'Pain de campagne fariné') }),
+      prod('', 'Croissant', '1,10', { photo: photo('images/produits/croissant.webp', 50, 50, 1, 'Croissant doré et feuilleté, en forme de croissant de lune'), vitrine: true }),
       prod('', 'Pain au chocolat', '1,25', { photo: photo('images/produits/pain-chocolat.webp', 50, 50, 1, 'Pain au chocolat'), vitrine: true })
     ];
     c.infos.adresse = '3 place du Marché, 37000 Tours';
     c.infos.telephone = '02 61 91 08 12';
     c.infos.horaires = semaine({ lun: [['06:30', '19:30']], mar: [['06:30', '19:30']], mer: [['06:30', '19:30']], jeu: [['06:30', '19:30']],
       ven: [['06:30', '19:30']], sam: [['06:30', '19:30']], dim: [['07:00', '12:30']] });
-    c.textes.mentionsLegales = 'Site de démonstration. Commerce fictif : nom, adresse, téléphone et prix sont des exemples. Photos : Pexels.';
+    c.textes.mentionsLegales = 'Site de démonstration. Commerce fictif : nom, adresse, téléphone et prix sont des exemples. Photos : Pexels et Unsplash.';
     c.options = { etiquette: true, macaron: false, mentionDemo: true };
     c.edition = BD.EDITION_EXEMPLES;
     return BD.normaliser(c);
@@ -488,7 +493,7 @@
     c.textes.histoireTitre = 'Petit atelier, grands goûters';
     c.textes.histoireTexte = 'Sucre Glace est née d’une envie simple : des pâtisseries qui ont le goût des fruits, pas du sucre. On travaille avec les maraîchers du marché et on change la vitrine à chaque saison.';
     c.textes.contactTitre = 'On vous garde une part ?';
-    c.textes.mentionsLegales = 'Site de démonstration. Sucre Glace est un commerce fictif : nom, adresse, téléphone, prix et avis sont des exemples. Photos : Pexels (licence Pexels).';
+    c.textes.mentionsLegales = 'Site de démonstration. Sucre Glace est un commerce fictif : nom, adresse, téléphone, prix et avis sont des exemples. Photos : Pexels et Unsplash (licences gratuites).';
     c.categories = [
       { id: 'cat-mac', nom: 'Macarons', description: '', photo: null, visible: true },
       { id: 'cat-tar', nom: 'Tartes', description: '', photo: null, visible: true },
@@ -500,8 +505,8 @@
       prod('cat-gou', 'Donut chocolat-noisette', '3,10', { photo: photo('images/produits/donut-choco-noix.webp', 50, 50, 1, 'Donut au chocolat et noisettes'), desc: 'Brioché, glaçage chocolat noir, noisettes torréfiées.', allerg: 'Gluten, lait, œufs, fruits à coque.', vitrine: true, geant: 'Donut' }),
       prod('cat-gou', 'Cookie aux pépites', '2,50', { photo: photo('images/produits/cookie.webp', 50, 50, 1, 'Cookie aux pépites'), desc: 'Croustillant dehors, fondant dedans.', allerg: 'Gluten, lait, œufs, soja.', vitrine: true, geant: 'Cookie' }),
       prod('cat-gou', 'Croissant aux amandes', '2,30', { photo: photo('images/produits/croissant-amande.webp', 50, 50, 1, 'Croissant aux amandes'), desc: 'Frangipane maison, amandes effilées.', allerg: 'Gluten, lait, œufs, fruits à coque.', vitrine: true, geant: 'Amandes' }),
-      prod('cat-mac', 'Coffret de 12 macarons', '24', { desc: 'Composé selon vos goûts, joli ruban compris.', allerg: 'Fruits à coque, œufs, lait.' }),
-      prod('cat-tar', 'Tarte citron meringuée', '4,20', { format: 'la part', desc: 'Citron de Menton, meringue brûlée minute.', allerg: 'Gluten, lait, œufs.' })
+      prod('cat-mac', 'Coffret de 12 macarons', '24', { photo: photo('images/demo/macarons-coffret.webp', 50, 50, 1, 'Coffret de douze macarons de toutes les couleurs'), desc: 'Composé selon vos goûts, joli ruban compris.', allerg: 'Fruits à coque, œufs, lait.' }),
+      prod('cat-tar', 'Tarte au citron meringuée', '4,20', { photo: photo('images/demo/tarte-citron.webp', 50, 50, 1, 'Tarte au citron couverte de meringue dorée'), format: 'la part', desc: 'Citron de Menton, meringue brûlée minute.', allerg: 'Gluten, lait, œufs.' })
     ];
     c.services = [
       { id: 's1', nom: 'Gâteaux d’anniversaire', texte: 'Dites-nous l’âge et les goûts, on s’occupe du reste.', visible: true },

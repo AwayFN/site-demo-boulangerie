@@ -10,6 +10,9 @@ Un panneau caché permet de tout changer en direct, et un mode présentation le 
 
 **Lien :** https://awayfn.github.io/site-demo-boulangerie/
 
+**Dernière version : 2.5, du 19/12/2026.** Le lien, le QR code et le bouton de téléchargement donnent toujours la dernière version.
+Une page déjà ouverte sur un téléphone se met à jour toute seule.
+
 Scanne ce QR code avec l'appareil photo d'un téléphone pour l'ouvrir :
 
 <img src="qr-code.svg" alt="QR code vers le site de démonstration" width="220">
@@ -22,6 +25,8 @@ Scanne ce QR code avec l'appareil photo d'un téléphone pour l'ouvrir :
   Rien à installer, pas de serveur, et le site marche même sans Internet.
 - **Sur téléphone (Android ou iPhone) :** le plus simple est d'ouvrir le **site en ligne** (lien ou QR code ci-dessus).
   Le ZIP sert à garder une copie complète ou à la passer sur un ordinateur.
+
+Toutes les versions, avec ce qui a changé : https://github.com/AwayFN/site-demo-boulangerie/releases
 
 ## 🛠️ Ouvrir le panneau de réglages
 
@@ -111,7 +116,7 @@ Titre vide : cette partie ne s'affiche pas.
   prix et avis sont des exemples. Le bas du site l'indique (« Site de démonstration : commerce fictif »),
   une ligne qui se décoche dans **Textes** et qui se cache toute seule en mode présentation.
 - Pour un vrai commerce, n'écris que de **vrais** avis, de vraies notes et de vrais chiffres, et remplis les **mentions légales**.
-- **Photos d'exemple :** Pexels (licence Pexels). **Polices intégrées :** Archivo et Bodoni Moda (licence SIL Open Font,
+- **Photos et films d'exemple :** Pexels et Unsplash (licences gratuites). **Polices intégrées :** Archivo et Bodoni Moda (licence SIL Open Font,
   voir `polices/LICENCE.txt`). Les autres polices viennent de Bunny Fonts quand Internet est là ; sinon une police proche s'affiche.
 - Rien n'est envoyé sur Internet : les commerces restent dans le navigateur de l'appareil.
 
@@ -123,6 +128,8 @@ Titre vide : cette partie ne s'affiche pas.
 | `Ouvrir en mode présentation.html` | ouvre le site sans panneau ni bouton |
 | `index.html` | la page du site |
 | `css/`, `js/` | l'apparence, les animations, le panneau et l'enregistrement |
-| `images/demo/` | les photos d'exemple |
+| `images/produits/` | les produits sans fond de l'accueil |
+| `images/demo/` | les photos de la carte et de la galerie |
+| `images/film/` | les films qui avancent quand on défile |
 | `polices/` | les polices intégrées et leur licence |
 | `qr-code.svg` | le QR code vers le site en ligne |
