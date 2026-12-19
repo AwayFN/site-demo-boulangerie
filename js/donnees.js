@@ -5,9 +5,9 @@
   BD.FORMAT = 'site-demo-boulangerie';
   BD.VERSION = 3;
   // Édition des commerces d'exemple : à augmenter quand leurs textes ou leurs photos changent.
-  BD.EDITION_EXEMPLES = 6;
+  BD.EDITION_EXEMPLES = 7;
   // Version des photos fournies : à augmenter quand une photo est remplacée sous le même nom.
-  BD.VERSION_PHOTOS = '2.2';
+  BD.VERSION_PHOTOS = '2.4';
   BD.ADRESSE_EN_LIGNE = 'https://awayfn.github.io/site-demo-boulangerie/';
 
   /* ---------- Types de commerces ---------- */
@@ -409,7 +409,7 @@
       { id: 'cat-snack', nom: 'Snacking', description: 'Sandwichs et formules, de 11 h 30 à 14 h.', photo: photo('images/demo/sandwich.webp'), visible: true }
     ];
     c.produits = [
-      prod('cat-vien', 'Croissant', '1,20', { photo: photo('images/produits/croissant.webp', 50, 50, 1, 'Croissant bien doré'), desc: 'Il croustille, il fond, il laisse des miettes partout. C’est bon signe.', ingr: 'Farine de blé, beurre, lait, œufs, sucre, sel, levure.', allerg: 'Gluten, lait, œufs.', populaire: true, vitrine: true, geant: 'Croissant' }),
+      prod('cat-vien', 'Croissant', '1,20', { photo: photo('images/produits/croissant.webp', 50, 50, 1, 'Croissant doré et brillant, au feuilletage bien marqué'), desc: 'Il croustille, il fond, il laisse des miettes partout. C’est bon signe.', ingr: 'Farine de blé, beurre, lait, œufs, sucre, sel, levure.', allerg: 'Gluten, lait, œufs.', populaire: true, vitrine: true, geant: 'Croissant' }),
       prod('cat-vien', 'Pain au chocolat', '1,40', { photo: photo('images/produits/pain-chocolat.webp', 50, 50, 1, 'Pain au chocolat bien feuilleté, avec ses deux barres de chocolat'), ancien: '1,50', desc: 'Un feuilletage qui craque et un cœur de chocolat noir.', allerg: 'Gluten, lait, œufs, soja.', promo: true, vitrine: true, geant: 'Chocolat' }),
       prod('cat-pains', 'Baguette de tradition', '1,30', { photo: photo('images/produits/baguette.webp', 50, 50, 1, 'Baguette de tradition aux grignes bien ouvertes'), format: '250 g', desc: 'Une croûte qui chante, une mie crème et bien alvéolée.', ingr: 'Farine de blé, eau, levain, sel.', allerg: 'Gluten.', specialite: true, maison: true, vitrine: true, geant: 'Tradition' }),
       prod('cat-pat', 'Tartelette aux fraises', '3,90', { photo: photo('images/produits/tartelette.webp', 50, 50, 1, 'Tartelette garnie de grosses fraises brillantes'), desc: 'Un sablé doré, une crème onctueuse et des fraises bien juteuses.', allerg: 'Gluten, lait, œufs.', nouveau: true, vitrine: true, geant: 'Tartelette' }),
@@ -462,7 +462,7 @@
     c.produits = [
       prod('', 'Baguette de tradition', '1,20', { photo: photo('images/produits/baguette.webp', 50, 50, 1, 'Baguette de tradition aux grignes bien ouvertes'), vitrine: true, geant: 'Tradition' }),
       prod('', 'Pain de campagne', '3,40'),
-      prod('', 'Croissant', '1,10', { photo: photo('images/produits/croissant.webp', 50, 50, 1, 'Croissant bien doré'), vitrine: true }),
+      prod('', 'Croissant', '1,10', { photo: photo('images/produits/croissant.webp', 50, 50, 1, 'Croissant doré et brillant, au feuilletage bien marqué'), vitrine: true }),
       prod('', 'Pain au chocolat', '1,25', { photo: photo('images/produits/pain-chocolat.webp', 50, 50, 1, 'Pain au chocolat'), vitrine: true })
     ];
     c.infos.adresse = '3 place du Marché, 37000 Tours';
