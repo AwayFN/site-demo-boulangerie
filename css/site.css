@@ -310,7 +310,7 @@ html.avec-filtre .v-produit.en-cadre .v-img { filter: var(--filtre); }
   .v-vignette:hover { transform: translateY(-4px) scale(1.04); }
   .macaron { top: 4%; right: 17%; }
 }
-@media (max-height: 640px) and (max-width: 759px) { .v-desc { display: none; } .vitrine .v-slogan { display: none; } }
+@media (max-height: 640px) and (max-width: 759px) { .accueil { min-height: 460px; } .v-desc { display: none; } .vitrine .v-slogan { display: none; } }
 /* Le bouton « Réglages » (hors mode présentation) ne cache pas les flèches de l'accueil. */
 @media (max-width: 1099px) { html:not(.presentation):not(.panneau-ouvert) .vitrine .v-boutons { margin-right: 54px; } }
 @media (min-width: 1100px) { html:not(.presentation):not(.panneau-ouvert) .vitrine .v-bas { padding-bottom: 76px; } }
@@ -396,6 +396,31 @@ html.anime .epingle .recit-num, html.anime .epingle .recit-phrase { opacity: 0; 
 html.anime .epingle .actif .recit-num { opacity: .8; transform: none; }
 html.anime .epingle .actif .recit-phrase { opacity: 1; transform: none; transition-delay: .25s; }
 
+/* ----- Le produit vedette : la croûte s'ouvre sur la mie ----- */
+.ved-moitie { position: absolute; inset: 0; will-change: transform; pointer-events: none; }
+.ved-cadre { position: absolute; left: 50%; top: 50%; width: max(100%, 150vh); width: max(100%, 150svh); aspect-ratio: 3 / 2; transform: translate(-50%, -50%); }
+.ved-cadre img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+html.avec-filtre .ved-cadre img { filter: var(--filtre); }
+/* La coupe suit le creux entre les deux baguettes de la photo d'exemple ; elle convient aussi à une autre photo. */
+.ved-haut .ved-cadre { clip-path: polygon(0 0, 100% 0, 100% 47.6%, 90% 47.4%, 84.7% 46.8%, 79.9% 47.3%, 74.7% 48.1%, 69.9% 49.4%, 64.7% 50.9%, 59.8% 51.4%, 49.8% 51.3%, 45% 50.4%, 39.8% 50.2%, 34.9% 50.2%, 29.7% 50.6%, 24.9% 51.3%, 19.7% 52%, 14.9% 52.5%, 9.6% 53%, 4.8% 53.5%, 0 53.5%); }
+.ved-bas .ved-cadre { clip-path: polygon(0 100%, 100% 100%, 100% 47.4%, 90% 47.2%, 84.7% 46.6%, 79.9% 47.1%, 74.7% 47.9%, 69.9% 49.2%, 64.7% 50.7%, 59.8% 51.2%, 49.8% 51.1%, 45% 50.2%, 39.8% 50%, 34.9% 50%, 29.7% 50.4%, 24.9% 51.1%, 19.7% 51.8%, 14.9% 52.3%, 9.6% 52.8%, 4.8% 53.3%, 0 53.3%); }
+.vedette .recit-voile::after { content: ""; position: absolute; inset: 0; opacity: 0; transition: opacity .6s; background: linear-gradient(to top, var(--sombre) 12%, color-mix(in srgb, var(--sombre) 55%, transparent) 34%, transparent 56%); }
+.vedette .ouverte .recit-voile::after { opacity: .8; }
+/* Téléphone : la mie remonte au-dessus du texte, qui se lit sur le fond sombre. */
+@media (orientation: portrait) {
+  .vedette .ved-mie { height: 75%; }
+  .vedette.statique .ved-mie { height: 62%; }
+  .vedette .recit-voile::after { background: linear-gradient(to top, var(--sombre) 28%, color-mix(in srgb, var(--sombre) 62%, transparent) 44%, transparent 58%); }
+  .vedette .ouverte .recit-voile::after { opacity: 1; }
+}
+.ved-lignes { display: grid; }
+.epingle .ved-lignes > * { grid-area: 1 / 1; }
+.ved-points { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 18px 0 0; padding: 0; }
+.ved-points li { padding: 7px 13px; border: 1px solid color-mix(in srgb, var(--clair) 45%, transparent); border-radius: var(--r-boutons); font-size: .95rem; font-weight: 600; line-height: 1.3; }
+html.anime .vedette.epingle .ved-apres { opacity: 0; visibility: hidden; transform: translate3d(0, 18px, 0); transition: opacity .5s, transform .8s var(--ease), visibility 0s .5s; }
+html.anime .vedette.epingle .ouverte .ved-apres { opacity: 1; visibility: visible; transform: none; transition: opacity .6s .12s, transform .8s var(--ease) .12s, visibility 0s; }
+html.anime .vedette.epingle .ouverte .ved-avant { opacity: 0; transform: translate3d(0, -14px, 0); transition-delay: 0s; }
+
 /* ----- La carte ----- */
 .carte .intro { margin-bottom: 24px; }
 .onglets-zone {
@@ -456,7 +481,6 @@ html.avec-filtre .lp-visuel:not(.detoure) img { filter: var(--filtre); }
 }
 @media (min-width: 1100px) {
   .carte-listes { columns: 2; column-gap: 72px; }
-  .carte-liste { display: block; }
   .carte-desc { column-span: all; }
   .lp { break-inside: avoid; }
 }

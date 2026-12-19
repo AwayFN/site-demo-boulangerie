@@ -217,12 +217,13 @@
     tous.forEach(function (x) { parId[x.id] = x; });
     var premiere = !tous.length || S.reglage('demos') !== '1';
     // Version 3 (palette fermée) : les exemples d'avant sont remplacés ; un exemple retouché est d'abord gardé en copie.
-    var passage = S.reglage('demos-v3') !== '1';
+    // Une nouvelle édition des exemples (textes, photos) les remplace aussi, de la même façon.
+    var passage = S.reglage('demos-v3') !== '1' || S.reglage('demos-edition') !== String(BD.EDITION_EXEMPLES);
     if (!premiere && !passage) return Promise.resolve();
     BD.DEMOS.forEach(function (d) {
       var ancien = parId[d.id];
       if (!ancien) { travaux.push(S.ecrire(d.f())); return; }
-      if ((ancien.version || 1) >= BD.VERSION) return;
+      if ((ancien.version || 1) >= BD.VERSION && (ancien.edition || 0) >= BD.EDITION_EXEMPLES) return;
       var modifie = Date.parse(ancien.modifie) - Date.parse(ancien.cree) > 5000;
       if (modifie) {
         var copie = u.clone(ancien);
@@ -233,7 +234,7 @@
       }
       travaux.push(S.ecrire(d.f()));
     });
-    return Promise.all(travaux).then(function () { S.reglage('demos', '1'); S.reglage('demos-v2', '1'); S.reglage('demos-v3', '1'); });
+    return Promise.all(travaux).then(function () { S.reglage('demos', '1'); S.reglage('demos-v2', '1'); S.reglage('demos-v3', '1'); S.reglage('demos-edition', BD.EDITION_EXEMPLES); });
   }
   S.init().then(function () { return S.tous(); }).then(preparerExemples).then(function () {
     var voulu = params.get('commerce') || S.reglage('actif') || 'demo-complet';

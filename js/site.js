@@ -339,6 +339,26 @@
     }).join('');
   }
 
+  // Le produit vedette : en défilant, la croûte s'ouvre en deux et découvre la mie.
+  R.vedette = function (com) {
+    var t = com.textes, ph = com.photos, croute = ph.vedetteCroute && ph.vedetteCroute.src ? ph.vedetteCroute : null, mie = ph.vedetteMie && ph.vedetteMie.src ? ph.vedetteMie : null;
+    if (!u.rempli(t.vedetteTitre) || (!croute && !mie)) return '';
+    var ouvre = !!(croute && mie) && A.estAnime();
+    var points = String(t.vedettePoints || '').split(/\s*[✦•|\n]\s*/).map(function (x) { return x.trim(); }).filter(Boolean);
+    var detail = u.rempli(t.vedetteTexte) || points.length;
+    function moitie(cote) {
+      return '<div class="ved-moitie ved-' + cote + '"><div class="ved-cadre">' + img(croute, { cle: 'photos.vedetteCroute', alt: cote === 'haut' ? null : '' }) + '</div></div>';
+    }
+    return '<section id="vedette" class="recit vedette ' + (ouvre ? 'epingle' : 'statique') + '" style="--n:1.7"><div class="recit-scene"><div class="recit-etape' + (ouvre ? '' : ' actif ouverte') + '">' +
+      '<div class="recit-photo ved-mie">' + img(mie || croute, { cle: mie ? 'photos.vedetteMie' : 'photos.vedetteCroute' }) + '</div>' +
+      (ouvre ? moitie('haut') + moitie('bas') : '') +
+      '<div class="recit-voile" aria-hidden="true"></div><div class="recit-texte"><h2 class="recit-mot">' + A.lettres(u.brut(t.vedetteTitre)) + '</h2><div class="ved-lignes">' +
+      (u.rempli(t.vedettePhrase) ? '<p class="recit-phrase ved-avant">' + u.fmt(t.vedettePhrase) + '</p>' : '') +
+      (detail ? '<div class="ved-apres">' + (u.rempli(t.vedetteTexte) ? '<p class="recit-phrase">' + u.fmt(t.vedetteTexte) + '</p>' : '') +
+        (points.length ? '<ul class="ved-points">' + points.map(function (x) { return '<li>' + e(x) + '</li>'; }).join('') + '</ul>' : '') + '</div>' : '') +
+      '</div></div></div></div></section>';
+  };
+
   R.histoire = function (com) {
     var t = com.textes, ph = com.photos;
     var photo = ['equipe', 'interieur', 'devanture'].map(function (k) { return ph[k] && ph[k].src ? { p: ph[k], cle: 'photos.' + k } : null; }).filter(Boolean)[0];
@@ -469,7 +489,7 @@
   };
 
   /* ---------- En-tête, menu, pied, barre d'actions ---------- */
-  var NAV = [['produits', 'La carte'], ['recit', 'Le geste'], ['histoire', 'Histoire'], ['galerie', 'Galerie'], ['services', 'Sur commande'], ['avis', 'Avis'], ['infos', 'Infos pratiques'], ['contact', 'Contact']];
+  var NAV = [['produits', 'La carte'], ['recit', 'Le geste'], ['vedette', 'La spécialité'], ['histoire', 'Histoire'], ['galerie', 'Galerie'], ['services', 'Sur commande'], ['avis', 'Avis'], ['infos', 'Infos pratiques'], ['contact', 'Contact']];
   function navLiens(com) {
     var ordre = com.sections.map(function (s) { return s.id; });
     return NAV.filter(function (x) { return etat.presentes[x[0]]; })
@@ -603,7 +623,7 @@
     Array.prototype.forEach.call(document.getElementById('contenu').children, function (el) { if (el.dataset.zone !== 'accueil') liste.push(el); });
     for (var k = liste.length - 1; k >= 0; k--) {
       var z = liste[k].dataset.zone;
-      if (z === 'recit') tons[k] = 'photo';
+      if (z === 'recit' || z === 'vedette') tons[k] = 'photo';
       else if (z === 'bandeau') tons[k] = 'fond';
       else { dernier = dernier === 'fond' ? 'surface' : 'fond'; tons[k] = dernier; }
     }
@@ -622,11 +642,11 @@
     liste.forEach(function (el, n) {
       poser(el, tons[n], avant);
       avant = 'var(--' + TONS[tons[n]][0] + ')';
-      if (el.dataset.zone !== 'bandeau' && el.dataset.zone !== 'recit') fondMontant(el);
+      if (['bandeau', 'recit', 'vedette'].indexOf(el.dataset.zone) < 0) fondMontant(el);
     });
     var pied = document.getElementById('pied');
     if (pied) { poser(pied, 'fond', avant); fondMontant(pied); }
-    bords = Array.prototype.slice.call(document.querySelectorAll('#contenu > .section > .s-fond, #pied > .s-fond, #recit.epingle > .recit-scene'));
+    bords = Array.prototype.slice.call(document.querySelectorAll('#contenu > .section > .s-fond, #pied > .s-fond, #recit.epingle > .recit-scene, #vedette.epingle > .recit-scene'));
     bords.forEach(function (b) { b._e = -1; });
     html.style.setProperty('--page-fond', pal.fond);
     html.style.setProperty('--page-encre', pal.texte);
@@ -637,7 +657,7 @@
   }
 
   /* ---------- Rendu ---------- */
-  var ORDRE_CALCUL = ['produits', 'histoire', 'galerie', 'recit', 'bandeau', 'services', 'avis', 'infos', 'contact', 'accueil'];
+  var ORDRE_CALCUL = ['produits', 'vedette', 'histoire', 'galerie', 'recit', 'bandeau', 'services', 'avis', 'infos', 'contact', 'accueil'];
   function zoneMenu() {
     var z = document.getElementById('menu-zone');
     if (!z) { z = document.createElement('div'); z.id = 'menu-zone'; document.body.insertBefore(z, document.getElementById('barre')); }
@@ -875,6 +895,7 @@
     var z = el.dataset.zone || el.id;
     if (z === 'accueil') { if (el.classList.contains('vitrine')) initVitrine(el); else initAccueilPhoto(el); }
     else if (z === 'recit') initRecit(el);
+    else if (z === 'vedette') initVedette(el);
     else if (z === 'produits') initCarte(el);
     else if (z === 'histoire') initHistoire(el);
     else if (z === 'galerie') initGalerie(el);
@@ -1249,6 +1270,23 @@
     });
     surArret('recit', stop);
     surArret('recit', function () { file = []; });
+  }
+
+  /* ----- Le produit vedette : les deux moitiés de la croûte s'écartent au défilement ----- */
+  function initVedette(sec) {
+    if (!sec.classList.contains('epingle')) return;
+    var etape = sec.querySelector('.recit-etape'), haut = sec.querySelector('.ved-haut'), bas = sec.querySelector('.ved-bas'), mie = sec.querySelector('.ved-mie img');
+    var stop = A.surDefilement(function (y, h) {
+      var r = sec.getBoundingClientRect();
+      if (r.bottom < -h * 0.2 || r.top > h * 1.2) return;
+      var p = A.borne(-r.top / Math.max(1, r.height - h), 0, 1), o = A.ease.entreeSortie(A.borne((p - 0.16) / 0.56, 0, 1)), d = o * h * 0.41;
+      haut.style.transform = 'translate3d(0,' + (-d).toFixed(1) + 'px,0)';
+      bas.style.transform = 'translate3d(0,' + d.toFixed(1) + 'px,0)';
+      mie.style.transform = 'scale(' + (1.16 - 0.14 * o).toFixed(4) + ')';
+      etape.classList.toggle('actif', r.top < h * 0.45);
+      etape.classList.toggle('ouverte', o > 0.42);
+    });
+    surArret('vedette', stop);
   }
 
   /* ----- La carte : onglets avec curseur qui glisse, aperçu flottant sur ordinateur ----- */

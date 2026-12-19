@@ -210,6 +210,8 @@ window.BD = window.BD || {};
   // Une image enregistrée en texte (data:) devient une adresse courte (blob:) : plus rapide à réafficher.
   u.source = function (src) {
     if (!src) return '';
+    // Photos fournies : le numéro évite que le navigateur garde une ancienne photo du même nom.
+    if (/^images\/(demo|produits)\//.test(src) && /^http/.test(location.protocol)) return src + '?v=' + BD.VERSION_PHOTOS;
     if (src.indexOf('data:') !== 0) return src;
     var deja = cacheObjets.get(src);
     if (deja) return deja;

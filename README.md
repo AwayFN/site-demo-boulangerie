@@ -16,7 +16,7 @@ Scanne ce QR code avec l'appareil photo d'un téléphone pour l'ouvrir :
 
 ## ⬇️ Télécharger (1 clic, téléphone et PC)
 
-[![Télécharger le site](https://img.shields.io/badge/T%C3%A9l%C3%A9charger-le%20site%20(ZIP)-1D1A17?style=for-the-badge&logo=files&logoColor=white)](https://github.com/AwayFN/site-demo-boulangerie/releases/latest/download/site-demo-boulangerie.zip)
+[![Télécharger le site](https://img.shields.io/badge/T%C3%A9l%C3%A9charger-le%20site%20(ZIP)-1D1A17?style=for-the-badge&logo=files&logoColor=white)](https://github.com/AwayFN/site-demo-boulangerie/archive/refs/heads/main.zip)
 
 - **Sur PC (Windows) :** décompresse le ZIP (clic droit, **Extraire tout**), puis **double-clique sur `Ouvrir le site.html`**.
   Rien à installer, pas de serveur, et le site marche même sans Internet.
@@ -91,6 +91,12 @@ Les animations se jouent à l'arrivée et au défilement, puis le site reste cal
 Pour chaque pack : intensité (faible, normale, forte), vitesse, et un interrupteur pour l'accueil, les titres,
 les produits, la galerie et les boutons. Si le téléphone du visiteur demande moins d'animations, le site devient calme
 sans rien perdre ; le visiteur peut aussi toucher **Réduire les animations** en bas de page.
+
+## 🥖 Le produit vedette
+
+Au défilement, la croûte s'ouvre en deux et découvre la mie. Dans l'exemple, c'est la **baguette de tradition**.
+Tout se règle dans **Textes → Le produit vedette** : titre, phrases, points forts et les 2 photos (la croûte, la mie).
+Titre vide : cette partie ne s'affiche pas.
 
 ## 📱 Pensé d'abord pour le téléphone
 

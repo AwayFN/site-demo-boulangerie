@@ -4,6 +4,10 @@
   var u = BD.u;
   BD.FORMAT = 'site-demo-boulangerie';
   BD.VERSION = 3;
+  // Édition des commerces d'exemple : à augmenter quand leurs textes ou leurs photos changent.
+  BD.EDITION_EXEMPLES = 4;
+  // Version des photos fournies : à augmenter quand une photo est remplacée sous le même nom.
+  BD.VERSION_PHOTOS = '2.1';
   BD.ADRESSE_EN_LIGNE = 'https://awayfn.github.io/site-demo-boulangerie/';
 
   /* ---------- Types de commerces ---------- */
@@ -106,6 +110,7 @@
     { id: 'bandeau', nom: 'Bandeau (une ligne fixe)' },
     { id: 'recit', nom: 'Le geste (film au défilement)' },
     { id: 'produits', nom: 'La carte' },
+    { id: 'vedette', nom: 'Le produit vedette (la croûte s’ouvre)' },
     { id: 'histoire', nom: 'Notre histoire' },
     { id: 'galerie', nom: 'Galerie (anneau de photos)' },
     { id: 'services', nom: 'Sur commande' },
@@ -135,16 +140,18 @@
     { src: 'images/produits/croissant.webp', nom: 'Croissant (sans fond)', detoure: true },
     { src: 'images/produits/pain-chocolat.webp', nom: 'Pain au chocolat (sans fond)', detoure: true },
     { src: 'images/produits/croissant-amande.webp', nom: 'Croissant aux amandes (sans fond)', detoure: true },
-    { src: 'images/produits/baguette.webp', nom: 'Baguette (sans fond)', detoure: true },
+    { src: 'images/produits/baguette.webp', nom: 'Baguette de tradition (sans fond)', detoure: true },
+    { src: 'images/produits/pain-levain.webp', nom: 'Pain au levain, la mie (sans fond)', detoure: true },
     { src: 'images/produits/tartelette.webp', nom: 'Tartelette aux fraises (sans fond)', detoure: true },
     { src: 'images/produits/macarons-trio.webp', nom: 'Macarons (sans fond)', detoure: true },
-    { src: 'images/produits/macarons-flottants.webp', nom: 'Macarons en l’air (sans fond)', detoure: true },
     { src: 'images/produits/donut-choco-noix.webp', nom: 'Donut chocolat (sans fond)', detoure: true },
     { src: 'images/produits/cookie.webp', nom: 'Cookie (sans fond)', detoure: true },
-    { src: 'images/demo/baguette.webp', nom: 'Baguettes' }, { src: 'images/demo/boule.webp', nom: 'Pain au levain' },
+    { src: 'images/demo/tradition-croute.webp', nom: 'Tradition : la croûte' }, { src: 'images/demo/tradition-mie.webp', nom: 'Tradition : la mie' },
+    { src: 'images/demo/etal.webp', nom: 'Étal de baguettes' }, { src: 'images/demo/pain-levain.webp', nom: 'Pain au levain, la mie' },
+    { src: 'images/demo/baguette.webp', nom: 'Baguettes' }, { src: 'images/demo/boule.webp', nom: 'Boule au levain' },
     { src: 'images/demo/croissant.webp', nom: 'Croissants' }, { src: 'images/demo/pain-chocolat.webp', nom: 'Pains au chocolat' },
-    { src: 'images/demo/brioche.webp', nom: 'Brioche' }, { src: 'images/demo/buche.webp', nom: 'Bûche' },
-    { src: 'images/demo/sandwich.webp', nom: 'Sandwich' }, { src: 'images/demo/devanture.webp', nom: 'Vitrine' },
+    { src: 'images/demo/brioche.webp', nom: 'Brioche tressée' }, { src: 'images/demo/buche.webp', nom: 'Bûche' },
+    { src: 'images/demo/sandwich.webp', nom: 'Sandwich' },
     { src: 'images/demo/petrin.webp', nom: 'Pétrissage' }, { src: 'images/demo/four.webp', nom: 'Four à bois' },
     { src: 'images/demo/farine.webp', nom: 'Farine' }, { src: 'images/demo/croissants-comptoir.webp', nom: 'Comptoir' }
   ];
@@ -170,6 +177,7 @@
       specialitesTitre: '', specialitesIntro: '',
       categoriesTitre: '',
       produitsTitre: 'La carte', produitsIntro: '',
+      vedetteTitre: '', vedettePhrase: '', vedetteTexte: '', vedettePoints: '',
       histoireTitre: 'Notre histoire', histoireTexte: '', histoireSignature: '', videoTitre: 'En coulisses',
       galerieTitre: 'En images',
       servicesTitre: 'Sur commande', servicesIntro: '',
@@ -192,7 +200,7 @@
         formePhotos: 'arrondi', filtrePhotos: 'aucun', presentationProduits: 'auto'
       },
       animations: { pack: type.pack, intensite: 'normale', vitesse: 1, hero: true, titres: true, produits: true, galerie: true, boutons: true },
-      photos: { accueil: null, devanture: null, interieur: null, equipe: null, galerie: [], video: { src: '', fondAccueil: false } },
+      photos: { accueil: null, devanture: null, interieur: null, equipe: null, vedetteCroute: null, vedetteMie: null, galerie: [], video: { src: '', fondAccueil: false } },
       textes: BD.textesParDefaut(),
       annonces: [], recit: [], chiffres: [],
       categories: type.cats.map(function (n) { return { id: u.id('cat'), nom: n, description: '', photo: null, visible: true }; }),
@@ -343,73 +351,79 @@
     var c = BD.modeleVide('boulangerie-patisserie');
     c.id = 'demo-complet'; c.demo = true;
     c.identite = { type: 'boulangerie-patisserie', nom: 'Maison Brindille', slogan: 'Boulangerie · Pâtisserie · Tours', ville: 'Tours',
-      accroche: 'Levain naturel, farines de Touraine et viennoiseries pur beurre, cuits chaque matin rue des Fourniers.',
-      specialite: 'Pain au levain · fait ici chaque nuit', logo: photo(LOGO_BRINDILLE, 50, 50, 1, 'Logo Maison Brindille'),
+      accroche: 'Du pain qui croustille, des viennoiseries dorées, des gâteaux qui donnent faim. Tout est fait ici, avec passion.',
+      specialite: 'Baguette de tradition · faite ici', logo: photo(LOGO_BRINDILLE, 50, 50, 1, 'Logo Maison Brindille'),
       titreOnglet: '' };
     appliquerTheme(c, 'classique');
     c.animations.pack = 'energique';
     c.photos = {
       accueil: photo('images/demo/baguette.webp', 58, 40, 1, 'Deux baguettes dorées dans une corbeille'),
-      devanture: photo('images/demo/devanture.webp', 50, 30, 1, 'La vitrine pleine de pains'),
+      devanture: photo('images/demo/etal.webp', 50, 45, 1, 'Des baguettes de tradition alignées sur l’étal'),
       interieur: photo('images/demo/four.webp', 50, 50, 1, 'Le four à bois allumé'),
       equipe: photo('images/demo/farine.webp', 52, 30, 1, 'Mains pleines de farine au-dessus du plan de travail'),
+      vedetteCroute: photo('images/demo/tradition-croute.webp', 50, 50, 1, 'La croûte dorée de deux baguettes de tradition, en gros plan'),
+      vedetteMie: photo('images/demo/tradition-mie.webp', 52, 50, 1, 'Une baguette de tradition coupée : la mie est crème et bien alvéolée'),
       galerie: [
         photo('images/demo/petrin.webp', 50, 50, 1, 'Pâte pétrie à la main'),
         photo('images/demo/croissants-comptoir.webp', 50, 50, 1, 'Croissants sur le comptoir'),
         photo('images/demo/four.webp', 60, 50, 1, 'Pains au four'),
-        photo('images/demo/devanture.webp', 50, 25, 1, 'Pains en vitrine'),
-        photo('images/demo/boule.webp', 50, 50, 1, 'Pain au levain'),
-        photo('images/demo/brioche.webp', 50, 45, 1, 'Brioche maison'),
+        photo('images/demo/etal.webp', 50, 45, 1, 'Baguettes de tradition sur l’étal'),
+        photo('images/demo/pain-levain.webp', 45, 50, 1, 'La mie du pain au levain'),
+        photo('images/demo/brioche.webp', 45, 50, 1, 'Brioche tressée'),
         photo('images/demo/buche.webp', 62, 50, 1, 'Bûche chocolat-vanille')
       ],
       video: { src: '', fondAccueil: false }
     };
     var t = c.textes;
     t.macaron = 'Fait maison ✦ Depuis 2014 ✦ Tours ✦';
-    t.bandeau = 'Levain naturel ✦ Farines de Touraine ✦ Pur beurre ✦ Cuit chaque matin ✦ Fait ici';
+    t.bandeau = 'Fait maison ✦ Baguette de tradition ✦ Viennoiseries ✦ Pâtisseries ✦ Le goût avant tout';
     t.produitsTitre = 'La carte';
     t.produitsIntro = 'Les prix sont ceux de la boutique. La carte change avec les saisons.';
+    t.vedetteTitre = 'La baguette de tradition.';
+    t.vedettePhrase = 'Celle qu’on entame avant même d’être rentré.';
+    t.vedetteTexte = 'Une croûte qui craque, une mie crème bien ouverte, et ce bon goût de pain qui donne envie d’y revenir.';
+    t.vedettePoints = 'Faite sur place ✦ Sans additif ✦ Jamais surgelée';
     t.histoireTitre = 'Une affaire de famille';
-    t.histoireTexte = 'Julien et Clara ont repris le fournil de la rue des Fourniers en 2014. Ils ont gardé le vieux four à sole, remis le levain au centre de tout et choisi des farines de meuniers de Touraine.\n\nChaque pâte repose vingt-quatre heures avant d’être façonnée à la main. C’est plus long, mais c’est ce qui donne cette mie et ce goût.';
+    t.histoireTexte = 'Julien et Clara ont repris le fournil par passion. Chaque jour, les mêmes gestes, le même soin, et toujours ce petit bonheur de voir une fournée sortir bien dorée.\n\nLe reste, c’est l’expérience : sentir une pâte, écouter une croûte, goûter, recommencer. Et ne mettre en vitrine que ce qu’on a envie de manger soi-même.';
     t.histoireSignature = 'Julien et Clara';
     t.galerieTitre = 'Au fournil';
     t.servicesIntro = 'Pour vos fêtes, vos réunions et vos midis pressés.';
     t.contactTitre = 'À tout à l’heure.';
     t.contactTexte = 'Commandez la veille pour être sûr d’avoir votre pain.';
     t.mentionsLegales = 'Site de démonstration. Maison Brindille est un commerce fictif : nom, adresse, téléphone, prix et avis sont des exemples. Photos et films : Pexels (licence Pexels).';
-    c.annonces = [{ id: 'ann1', texte: 'Nouveau : brioche maison au beurre de Touraine, tous les week-ends', actif: true, du: '', au: '' }];
+    c.annonces = [{ id: 'ann1', texte: 'Nouveau : la brioche du week-end', actif: true, du: '', au: '' }];
     c.recit = [
-      { id: 'r1', film: 'petrin', photo: photo('images/demo/petrin.webp', 46, 50, 1, 'Mains qui pétrissent la pâte'), mot: 'Pétri.', phrase: 'À la main, dès 4 heures du matin.' },
-      { id: 'r2', film: 'four', photo: photo('images/demo/four.webp', 62, 50, 1, 'Pains dans le four à bois'), mot: 'Cuit.', phrase: 'Au feu de bois, dans un four à sole.' },
-      { id: 'r3', film: 'ouvert', photo: photo('images/demo/croissants-comptoir.webp', 50, 50, 1, 'Croissants dorés'), mot: 'Doré.', phrase: 'Et sur le comptoir avant 7 heures.' }
+      { id: 'r1', film: 'petrin', photo: photo('images/demo/petrin.webp', 46, 50, 1, 'Mains qui pétrissent la pâte'), mot: 'La passion.', phrase: 'Elle commence dans les mains.' },
+      { id: 'r2', film: 'four', photo: photo('images/demo/four.webp', 62, 50, 1, 'Pains dans le four à bois'), mot: 'L’expérience.', phrase: 'Savoir, au premier coup d’œil, quand c’est prêt.' },
+      { id: 'r3', film: 'ouvert', photo: photo('images/demo/croissants-comptoir.webp', 50, 50, 1, 'Croissants dorés'), mot: 'Le goût.', phrase: 'Ça croustille dehors, ça fond dedans.' }
     ];
     c.chiffres = [
-      { id: 'ch1', valeur: '24 h', texte: 'de repos pour chaque pâte' },
-      { id: 'ch2', valeur: '4 h', texte: 'le premier pétrissage' },
-      { id: 'ch3', valeur: '2014', texte: 'la reprise du fournil' }
+      { id: 'ch1', valeur: '12 ans', texte: 'de passion et d’expérience' },
+      { id: 'ch2', valeur: '100 %', texte: 'fait sur place' },
+      { id: 'ch3', valeur: '6 jours', texte: 'sur 7, du bon pain vous attend' }
     ];
     c.categories = [
-      { id: 'cat-pains', nom: 'Pains', description: 'Au levain naturel, cuits plusieurs fois par jour.', photo: photo('images/demo/boule.webp'), visible: true },
-      { id: 'cat-vien', nom: 'Viennoiseries', description: 'Pur beurre, feuilletées sur trois jours.', photo: photo('images/demo/croissant.webp', 50, 60), visible: true },
+      { id: 'cat-pains', nom: 'Pains', description: 'Croustillants dehors, moelleux dedans.', photo: photo('images/demo/tradition-mie.webp'), visible: true },
+      { id: 'cat-vien', nom: 'Viennoiseries', description: 'Dorées, feuilletées, à croquer encore tièdes.', photo: photo('images/demo/croissants-comptoir.webp', 50, 50), visible: true },
       { id: 'cat-pat', nom: 'Pâtisseries', description: 'Les classiques et les créations du moment.', photo: photo('images/demo/buche.webp', 66, 50), visible: true },
       { id: 'cat-snack', nom: 'Snacking', description: 'Sandwichs et formules, de 11 h 30 à 14 h.', photo: photo('images/demo/sandwich.webp'), visible: true }
     ];
     c.produits = [
-      prod('cat-vien', 'Croissant au beurre', '1,20', { photo: photo('images/produits/croissant.webp', 50, 50, 1, 'Croissant doré au beurre'), desc: 'Feuilleté sur trois jours, beurre AOP.', ingr: 'Farine de blé, beurre AOP, lait, œufs, sucre, sel, levure.', allerg: 'Gluten, lait, œufs.', populaire: true, vitrine: true, geant: 'Croissant' }),
-      prod('cat-vien', 'Pain au chocolat', '1,40', { photo: photo('images/produits/pain-chocolat.webp', 50, 50, 1, 'Pain au chocolat feuilleté'), ancien: '1,50', desc: 'Deux barres de chocolat noir 64 %.', allerg: 'Gluten, lait, œufs, soja.', promo: true, vitrine: true, geant: 'Chocolat' }),
-      prod('cat-pains', 'Baguette tradition', '1,30', { photo: photo('images/produits/baguette.webp', 50, 50, 1, 'Baguette tradition croustillante'), format: '250 g', desc: 'Croûte qui chante, mie crème et alvéolée.', ingr: 'Farine de blé (Touraine), eau, levain, sel de Guérande.', allerg: 'Gluten.', specialite: true, maison: true, vitrine: true, geant: 'Baguette' }),
-      prod('cat-pat', 'Tartelette aux fraises', '3,90', { photo: photo('images/produits/tartelette.webp', 50, 50, 1, 'Tartelette aux fraises et à la mangue'), desc: 'Sablé breton, crème vanille, fraises de Touraine.', allerg: 'Gluten, lait, œufs.', nouveau: true, vitrine: true, geant: 'Fraises' }),
-      prod('cat-vien', 'Croissant aux amandes', '2,10', { photo: photo('images/produits/croissant-amande.webp', 50, 50, 1, 'Croissant aux amandes effilées'), desc: 'Frangipane maison et amandes grillées.', allerg: 'Gluten, lait, œufs, fruits à coque.', maison: true, vitrine: true, geant: 'Amandes' }),
-      prod('cat-pains', 'Pain au levain', '4,80', { photo: photo('images/demo/boule.webp', 50, 50, 1, 'Pain au levain fariné'), format: '800 g', desc: 'Croûte épaisse, mie dense et parfumée. Se garde 4 jours.', ingr: 'Farines de blé et de seigle, eau, levain, sel.', allerg: 'Gluten.', maison: true }),
+      prod('cat-vien', 'Croissant', '1,20', { photo: photo('images/produits/croissant.webp', 50, 50, 1, 'Croissant bien doré'), desc: 'Il croustille, il fond, il laisse des miettes partout. C’est bon signe.', ingr: 'Farine de blé, beurre, lait, œufs, sucre, sel, levure.', allerg: 'Gluten, lait, œufs.', populaire: true, vitrine: true, geant: 'Croissant' }),
+      prod('cat-vien', 'Pain au chocolat', '1,40', { photo: photo('images/produits/pain-chocolat.webp', 50, 50, 1, 'Pain au chocolat feuilleté'), ancien: '1,50', desc: 'Un feuilletage qui craque et un cœur de chocolat noir.', allerg: 'Gluten, lait, œufs, soja.', promo: true, vitrine: true, geant: 'Chocolat' }),
+      prod('cat-pains', 'Baguette de tradition', '1,30', { photo: photo('images/produits/baguette.webp', 50, 50, 1, 'Baguette de tradition aux grignes bien ouvertes'), format: '250 g', desc: 'Une croûte qui chante, une mie crème et bien alvéolée.', ingr: 'Farine de blé, eau, levain, sel.', allerg: 'Gluten.', specialite: true, maison: true, vitrine: true, geant: 'Tradition' }),
+      prod('cat-pat', 'Tartelette aux fraises', '3,90', { photo: photo('images/produits/tartelette.webp', 50, 50, 1, 'Tartelette aux fraises et à la mangue'), desc: 'Un sablé croquant, une crème légère, des fraises et de la mangue.', allerg: 'Gluten, lait, œufs.', nouveau: true, vitrine: true, geant: 'Tartelette' }),
+      prod('cat-vien', 'Croissant aux amandes', '2,10', { photo: photo('images/produits/croissant-amande.webp', 50, 50, 1, 'Croissant aux amandes effilées'), desc: 'Une crème d’amande généreuse et des amandes bien grillées.', allerg: 'Gluten, lait, œufs, fruits à coque.', maison: true, vitrine: true, geant: 'Amandes' }),
+      prod('cat-pains', 'Pain au levain', '4,80', { photo: photo('images/produits/pain-levain.webp', 50, 50, 1, 'Pain au levain coupé, la mie bien alvéolée'), format: '800 g', desc: 'Une croûte épaisse, une mie ouverte et parfumée.', ingr: 'Farines de blé et de seigle, eau, levain, sel.', allerg: 'Gluten.', maison: true, vitrine: true, geant: 'Au levain' }),
       prod('cat-pains', 'Pain aux céréales', '3,20', { format: '400 g', desc: 'Lin, tournesol, sésame et pavot.', allerg: 'Gluten, sésame.', populaire: true }),
       prod('cat-pains', 'Pain de seigle', '3,60', { format: '500 g', desc: 'Le compagnon des huîtres et du fromage.', allerg: 'Gluten.', rupture: true }),
-      prod('cat-vien', 'Brioche maison', '6,50', { photo: photo('images/demo/brioche.webp', 50, 45, 1, 'Brioche dorée'), format: '6 parts', desc: 'Au beurre de Touraine, filante et légère. Le week-end.', allerg: 'Gluten, lait, œufs.', nouveau: true, maison: true }),
+      prod('cat-vien', 'Brioche tressée', '6,50', { photo: photo('images/demo/brioche.webp', 42, 50, 1, 'Brioche tressée bien dorée'), format: '6 parts', desc: 'Moelleuse, filante, avec ses grains de sucre. Le week-end.', allerg: 'Gluten, lait, œufs.', nouveau: true, maison: true }),
       prod('cat-vien', 'Chausson aux pommes', '1,90', { desc: 'Compote maison de pommes de Touraine.', allerg: 'Gluten, lait.' }),
       prod('cat-pat', 'Bûche chocolat-vanille', '32', { photo: photo('images/demo/buche.webp', 66, 52, 1, 'Bûche au chocolat'), format: '6 à 8 parts', desc: 'Biscuit cacao roulé, crème vanille de Madagascar. Sur commande.', allerg: 'Gluten, lait, œufs.' }),
       prod('cat-pat', 'Tarte au citron meringuée', '3,90', { format: 'la part', desc: 'Pâte sablée, crème citron vive, meringue italienne.', allerg: 'Gluten, lait, œufs.', populaire: true }),
       prod('cat-pat', 'Éclair au café', '3,20', { desc: 'Crème pâtissière au café torréfié à Tours.', allerg: 'Gluten, lait, œufs.' }),
       prod('cat-pat', 'Flan pâtissier', '2,90', { format: 'la part', desc: 'Vanille bourbon, pâte feuilletée maison.', allerg: 'Gluten, lait, œufs.', maison: true }),
-      prod('cat-snack', 'Jambon-beurre-comté', '5,50', { photo: photo('images/demo/sandwich.webp', 50, 50, 1, 'Sandwich jambon-beurre'), desc: 'Sur baguette tradition, comté 18 mois.', allerg: 'Gluten, lait.' }),
+      prod('cat-snack', 'Sandwich jambon-fromage', '5,50', { photo: photo('images/demo/sandwich.webp', 45, 45, 1, 'Sandwich au jambon dans un pain à la mie bien ouverte'), desc: 'Dans notre pain croustillant, et bien garni.', allerg: 'Gluten, lait.' }),
       prod('cat-snack', 'Cookie aux pépites', '2,50', { photo: photo('images/produits/cookie.webp', 50, 50, 1, 'Cookie aux pépites de chocolat'), desc: 'Croustillant dehors, fondant dedans.', allerg: 'Gluten, lait, œufs, soja.' }),
       prod('cat-snack', 'Formule midi', '9,50', { desc: 'Un sandwich, une boisson et une pâtisserie au choix.' })
     ];
@@ -432,6 +446,7 @@
       livraison: '', retrait: '', paiement: '', acces: ''
     };
     c.options = { etiquette: true, macaron: true, mentionDemo: true };
+    c.edition = BD.EDITION_EXEMPLES;
     return BD.normaliser(c);
   };
 
@@ -445,9 +460,9 @@
     c.photos.accueil = photo('images/demo/boule.webp', 50, 50, 1, 'Pain de campagne fariné');
     c.categories = [];
     c.produits = [
-      prod('', 'Baguette', '1,20', { photo: photo('images/produits/baguette.webp', 50, 50, 1, 'Baguette croustillante'), vitrine: true }),
+      prod('', 'Baguette de tradition', '1,20', { photo: photo('images/produits/baguette.webp', 50, 50, 1, 'Baguette de tradition aux grignes bien ouvertes'), vitrine: true, geant: 'Tradition' }),
       prod('', 'Pain de campagne', '3,40'),
-      prod('', 'Croissant', '1,10', { photo: photo('images/produits/croissant.webp', 50, 50, 1, 'Croissant au beurre'), vitrine: true }),
+      prod('', 'Croissant', '1,10', { photo: photo('images/produits/croissant.webp', 50, 50, 1, 'Croissant bien doré'), vitrine: true }),
       prod('', 'Pain au chocolat', '1,25', { photo: photo('images/produits/pain-chocolat.webp', 50, 50, 1, 'Pain au chocolat'), vitrine: true })
     ];
     c.infos.adresse = '3 place du Marché, 37000 Tours';
@@ -456,6 +471,7 @@
       ven: [['06:30', '19:30']], sam: [['06:30', '19:30']], dim: [['07:00', '12:30']] });
     c.textes.mentionsLegales = 'Site de démonstration. Commerce fictif : nom, adresse, téléphone et prix sont des exemples. Photos : Pexels.';
     c.options = { etiquette: true, macaron: false, mentionDemo: true };
+    c.edition = BD.EDITION_EXEMPLES;
     return BD.normaliser(c);
   };
 
@@ -479,8 +495,8 @@
       { id: 'cat-gou', nom: 'Goûters', description: '', photo: null, visible: true }
     ];
     c.produits = [
-      prod('cat-mac', 'Macarons du jour', '2,20', { photo: photo('images/produits/macarons-trio.webp', 50, 50, 1, 'Trois macarons pastel'), format: 'la pièce', desc: 'Framboise, pistache, caramel au beurre salé.', allerg: 'Fruits à coque, œufs, lait.', vitrine: true, geant: 'Macarons', populaire: true }),
-      prod('cat-tar', 'Tartelette aux fraises', '4,20', { photo: photo('images/produits/tartelette.webp', 50, 50, 1, 'Tartelette aux fraises'), desc: 'Sablé breton, crème vanille et fraises du marché.', allerg: 'Gluten, lait, œufs.', vitrine: true, geant: 'Fraises', nouveau: true }),
+      prod('cat-mac', 'Macarons du jour', '2,20', { photo: photo('images/produits/macarons-trio.webp', 50, 50, 1, 'Trois macarons pastel'), format: 'la pièce', desc: 'Croquants dehors, fondants dedans. Les parfums changent souvent.', allerg: 'Fruits à coque, œufs, lait.', vitrine: true, geant: 'Macarons', populaire: true }),
+      prod('cat-tar', 'Tartelette aux fraises', '4,20', { photo: photo('images/produits/tartelette.webp', 50, 50, 1, 'Tartelette aux fraises et à la mangue'), desc: 'Un sablé croquant, une crème légère, des fraises et de la mangue.', allerg: 'Gluten, lait, œufs.', vitrine: true, geant: 'Tartelette', nouveau: true }),
       prod('cat-gou', 'Donut chocolat-noisette', '3,10', { photo: photo('images/produits/donut-choco-noix.webp', 50, 50, 1, 'Donut au chocolat et noisettes'), desc: 'Brioché, glaçage chocolat noir, noisettes torréfiées.', allerg: 'Gluten, lait, œufs, fruits à coque.', vitrine: true, geant: 'Donut' }),
       prod('cat-gou', 'Cookie aux pépites', '2,50', { photo: photo('images/produits/cookie.webp', 50, 50, 1, 'Cookie aux pépites'), desc: 'Croustillant dehors, fondant dedans.', allerg: 'Gluten, lait, œufs, soja.', vitrine: true, geant: 'Cookie' }),
       prod('cat-gou', 'Croissant aux amandes', '2,30', { photo: photo('images/produits/croissant-amande.webp', 50, 50, 1, 'Croissant aux amandes'), desc: 'Frangipane maison, amandes effilées.', allerg: 'Gluten, lait, œufs, fruits à coque.', vitrine: true, geant: 'Amandes' }),
@@ -492,7 +508,7 @@
       { id: 's2', nom: 'Coffrets cadeaux', texte: 'Macarons et biscuits dans une jolie boîte, prêts à offrir.', visible: true }
     ];
     c.avis = { visible: true, note: '4,9', nombre: '87', lien: '', liste: [
-      { id: 'a1', nom: 'Léa M.', texte: 'Les macarons pistache sont dingues. Et la tartelette aux fraises a vraiment le goût de la fraise.', etoiles: 5, visible: true },
+      { id: 'a1', nom: 'Léa M.', texte: 'Les macarons sont dingues. Et la tartelette aux fraises a vraiment le goût de la fraise.', etoiles: 5, visible: true },
       { id: 'a2', nom: 'Hugo P.', texte: 'Le goûter du mercredi avec les enfants, c’est ici maintenant.', etoiles: 5, visible: true }
     ] };
     c.infos.adresse = '5 place des Gourmandises, 37000 Tours';
@@ -500,6 +516,7 @@
     c.infos.horaires = semaine({ lun: 'ferme', mar: [['10:00', '19:00']], mer: [['10:00', '19:00']], jeu: [['10:00', '19:00']],
       ven: [['10:00', '19:00']], sam: [['09:30', '19:30']], dim: [['09:30', '13:00']] });
     c.options = { etiquette: true, macaron: true, mentionDemo: true };
+    c.edition = BD.EDITION_EXEMPLES;
     return BD.normaliser(c);
   };
 

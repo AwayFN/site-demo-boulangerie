@@ -321,7 +321,7 @@
         texteC('Nom du commerce', 'identite.nom', { exemple: 'Maison Brindille', apres: function () { P.majListe(); } }),
         texteC('Slogan', 'identite.slogan', { exemple: 'Boulangerie · Pâtisserie depuis 2014' }),
         texteC('Phrase d’accroche', 'identite.accroche', { multi: true, aide: 'Affichée sous le grand titre de l’accueil.' }),
-        texteC('Spécialité', 'identite.specialite', { exemple: 'Pain au levain', aide: 'Écrite sur le macaron de l’accueil quand le texte du macaron (page Textes) est vide.' }),
+        texteC('Spécialité', 'identite.specialite', { exemple: 'Baguette de tradition', aide: 'Écrite sur le macaron de l’accueil quand le texte du macaron (page Textes) est vide.' }),
         texteC('Ville', 'identite.ville', { exemple: 'Tours' })
       ]),
       groupe('Logo et onglet', [
@@ -506,8 +506,8 @@
       vide: 'Aucune étape : cette partie n’apparaît pas.',
       champs: function (it, maj) {
         return [
-          texteIt('Grand mot', it, 'mot', maj, { exemple: 'Pétri.' }),
-          texteIt('Phrase', it, 'phrase', maj, { exemple: 'À la main, dès 4 heures du matin.' }),
+          texteIt('Grand mot', it, 'mot', maj, { exemple: 'La passion.' }),
+          texteIt('Phrase', it, 'phrase', maj, { exemple: 'Elle commence dans les mains.' }),
           image('Photo plein écran', function () { return it.photo; }, function (v) { it.photo = v; }, { cle: 'recit:' + it.id })
         ];
       }
@@ -519,7 +519,7 @@
       masquable: false, dupliquer: false, ajouter: '+ Ajouter un chiffre',
       vide: 'Aucun chiffre.',
       champs: function (it, maj) {
-        return [texteIt('Chiffre', it, 'valeur', maj, { exemple: '24 h', aide: 'Uniquement de vrais chiffres.' }), texteIt('Ce qu’il veut dire', it, 'texte', maj, { exemple: 'de repos pour chaque pâte' })];
+        return [texteIt('Chiffre', it, 'valeur', maj, { exemple: '12 ans', aide: 'Uniquement de vrais chiffres.' }), texteIt('Ce qu’il veut dire', it, 'texte', maj, { exemple: 'de passion et d’expérience' })];
       }
     });
     return [
@@ -529,6 +529,14 @@
       groupe('Bandeau (une ligne fixe sous l’accueil)', [t('Texte du bandeau', 'bandeau', { multi: true, aide: 'Séparez les morceaux avec ✦ ou un retour à la ligne. Vide = pas de bandeau. Évitez de répéter la phrase d’accroche.' })], false),
       groupe('Spécialités (la vitrine)', [t('Titre', 'specialitesTitre'), t('Petit texte', 'specialitesIntro', { multi: true }), aide('Les produits affichés ici se choisissent dans Produits : « Mettre en avant sur l’accueil ».')], false),
       groupe('Le geste (récit au défilement)', [recit], false),
+      groupe('Le produit vedette (la croûte s’ouvre au défilement)', [
+        t('Titre', 'vedetteTitre', { exemple: 'La baguette de tradition.', aide: 'Vide = cette partie ne s’affiche pas.' }),
+        t('Phrase, quand la croûte est fermée', 'vedettePhrase', { multi: true, exemple: 'Celle qu’on entame avant même d’être rentré.' }),
+        t('Texte, quand la mie apparaît', 'vedetteTexte', { multi: true }),
+        t('Points forts', 'vedettePoints', { multi: true, aide: 'Séparez-les avec ✦ ou un retour à la ligne. N’écrivez que ce qui est vrai pour ce commerce.' }),
+        image('Photo 1 : la croûte (elle se coupe au milieu)', function () { return C().photos.vedetteCroute; }, function (v) { C().photos.vedetteCroute = v; }, { cle: 'photos.vedetteCroute' }),
+        image('Photo 2 : la mie (découverte derrière)', function () { return C().photos.vedetteMie; }, function (v) { C().photos.vedetteMie = v; }, { cle: 'photos.vedetteMie' })
+      ], false),
       groupe('Catégories et carte', [t('Titre des catégories', 'categoriesTitre'), t('Titre de la carte', 'produitsTitre'), t('Petit texte de la carte', 'produitsIntro', { multi: true })], false),
       groupe('Notre histoire', [t('Titre', 'histoireTitre'), t('Texte', 'histoireTexte', { multi: true, lignes: 6, aide: 'Laissez une ligne vide entre deux paragraphes.' }), t('Signature', 'histoireSignature', { exemple: 'Julien et Clara' }), h('p', { class: 'pn-label', text: 'Chiffres clés' }), chiffres, t('Titre de la vidéo', 'videoTitre')], false),
       groupe('Autres titres', [t('Galerie', 'galerieTitre'), t('Services', 'servicesTitre'), t('Petit texte des services', 'servicesIntro', { multi: true }), t('Avis', 'avisTitre'), t('Infos pratiques', 'infosTitre')], false),
@@ -601,7 +609,7 @@
           return bascule(b.nom, function () { return p.badges[b.id]; }, function (v) { p.badges[b.id] = v; });
         }));
         return [
-          texteIt('Nom', p, 'nom', maj, { exemple: 'Croissant au beurre' }),
+          texteIt('Nom', p, 'nom', maj, { exemple: 'Croissant aux amandes' }),
           choix('Catégorie', function () { return p.categorie || ''; }, function (v) { p.categorie = v; }, [['', 'Sans catégorie']].concat(C().categories.map(function (k) { return [k.id, k.nom || 'Sans nom']; }))),
           texteIt('Description', p, 'description', maj, { multi: true, lignes: 2 }),
           image('Photo', function () { return p.photo; }, function (v) { p.photo = v; }, { cle: 'produits:' + p.id }),
