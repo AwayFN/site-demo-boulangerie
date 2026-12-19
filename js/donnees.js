@@ -5,9 +5,9 @@
   BD.FORMAT = 'site-demo-boulangerie';
   BD.VERSION = 3;
   // Édition des commerces d'exemple : à augmenter quand leurs textes ou leurs photos changent.
-  BD.EDITION_EXEMPLES = 4;
+  BD.EDITION_EXEMPLES = 5;
   // Version des photos fournies : à augmenter quand une photo est remplacée sous le même nom.
-  BD.VERSION_PHOTOS = '2.1';
+  BD.VERSION_PHOTOS = '2.2';
   BD.ADRESSE_EN_LIGNE = 'https://awayfn.github.io/site-demo-boulangerie/';
 
   /* ---------- Types de commerces ---------- */
@@ -382,7 +382,7 @@
     t.vedetteTitre = 'La baguette de tradition.';
     t.vedettePhrase = 'Celle qu’on entame avant même d’être rentré.';
     t.vedetteTexte = 'Une croûte qui craque, une mie crème bien ouverte, et ce bon goût de pain qui donne envie d’y revenir.';
-    t.vedettePoints = 'Faite sur place ✦ Sans additif ✦ Jamais surgelée';
+    t.vedettePoints = 'Faite sur place ✦ Sans additif';
     t.histoireTitre = 'Une affaire de famille';
     t.histoireTexte = 'Julien et Clara ont repris le fournil par passion. Chaque jour, les mêmes gestes, le même soin, et toujours ce petit bonheur de voir une fournée sortir bien dorée.\n\nLe reste, c’est l’expérience : sentir une pâte, écouter une croûte, goûter, recommencer. Et ne mettre en vitrine que ce qu’on a envie de manger soi-même.';
     t.histoireSignature = 'Julien et Clara';
@@ -410,9 +410,9 @@
     ];
     c.produits = [
       prod('cat-vien', 'Croissant', '1,20', { photo: photo('images/produits/croissant.webp', 50, 50, 1, 'Croissant bien doré'), desc: 'Il croustille, il fond, il laisse des miettes partout. C’est bon signe.', ingr: 'Farine de blé, beurre, lait, œufs, sucre, sel, levure.', allerg: 'Gluten, lait, œufs.', populaire: true, vitrine: true, geant: 'Croissant' }),
-      prod('cat-vien', 'Pain au chocolat', '1,40', { photo: photo('images/produits/pain-chocolat.webp', 50, 50, 1, 'Pain au chocolat feuilleté'), ancien: '1,50', desc: 'Un feuilletage qui craque et un cœur de chocolat noir.', allerg: 'Gluten, lait, œufs, soja.', promo: true, vitrine: true, geant: 'Chocolat' }),
+      prod('cat-vien', 'Pain au chocolat', '1,40', { photo: photo('images/produits/pain-chocolat.webp', 50, 50, 1, 'Pain au chocolat bien feuilleté, avec ses deux barres de chocolat'), ancien: '1,50', desc: 'Un feuilletage qui craque et un cœur de chocolat noir.', allerg: 'Gluten, lait, œufs, soja.', promo: true, vitrine: true, geant: 'Chocolat' }),
       prod('cat-pains', 'Baguette de tradition', '1,30', { photo: photo('images/produits/baguette.webp', 50, 50, 1, 'Baguette de tradition aux grignes bien ouvertes'), format: '250 g', desc: 'Une croûte qui chante, une mie crème et bien alvéolée.', ingr: 'Farine de blé, eau, levain, sel.', allerg: 'Gluten.', specialite: true, maison: true, vitrine: true, geant: 'Tradition' }),
-      prod('cat-pat', 'Tartelette aux fraises', '3,90', { photo: photo('images/produits/tartelette.webp', 50, 50, 1, 'Tartelette aux fraises et à la mangue'), desc: 'Un sablé croquant, une crème légère, des fraises et de la mangue.', allerg: 'Gluten, lait, œufs.', nouveau: true, vitrine: true, geant: 'Tartelette' }),
+      prod('cat-pat', 'Tartelette aux fraises', '3,90', { photo: photo('images/produits/tartelette.webp', 50, 50, 1, 'Tartelette garnie de grosses fraises brillantes'), desc: 'Un sablé doré, une crème onctueuse et des fraises bien juteuses.', allerg: 'Gluten, lait, œufs.', nouveau: true, vitrine: true, geant: 'Tartelette' }),
       prod('cat-vien', 'Croissant aux amandes', '2,10', { photo: photo('images/produits/croissant-amande.webp', 50, 50, 1, 'Croissant aux amandes effilées'), desc: 'Une crème d’amande généreuse et des amandes bien grillées.', allerg: 'Gluten, lait, œufs, fruits à coque.', maison: true, vitrine: true, geant: 'Amandes' }),
       prod('cat-pains', 'Pain au levain', '4,80', { photo: photo('images/produits/pain-levain.webp', 50, 50, 1, 'Pain au levain coupé, la mie bien alvéolée'), format: '800 g', desc: 'Une croûte épaisse, une mie ouverte et parfumée.', ingr: 'Farines de blé et de seigle, eau, levain, sel.', allerg: 'Gluten.', maison: true, vitrine: true, geant: 'Au levain' }),
       prod('cat-pains', 'Pain aux céréales', '3,20', { format: '400 g', desc: 'Lin, tournesol, sésame et pavot.', allerg: 'Gluten, sésame.', populaire: true }),
@@ -496,7 +496,7 @@
     ];
     c.produits = [
       prod('cat-mac', 'Macarons du jour', '2,20', { photo: photo('images/produits/macarons-trio.webp', 50, 50, 1, 'Trois macarons pastel'), format: 'la pièce', desc: 'Croquants dehors, fondants dedans. Les parfums changent souvent.', allerg: 'Fruits à coque, œufs, lait.', vitrine: true, geant: 'Macarons', populaire: true }),
-      prod('cat-tar', 'Tartelette aux fraises', '4,20', { photo: photo('images/produits/tartelette.webp', 50, 50, 1, 'Tartelette aux fraises et à la mangue'), desc: 'Un sablé croquant, une crème légère, des fraises et de la mangue.', allerg: 'Gluten, lait, œufs.', vitrine: true, geant: 'Tartelette', nouveau: true }),
+      prod('cat-tar', 'Tartelette aux fraises', '4,20', { photo: photo('images/produits/tartelette.webp', 50, 50, 1, 'Tartelette garnie de grosses fraises brillantes'), desc: 'Un sablé doré, une crème onctueuse et des fraises bien juteuses.', allerg: 'Gluten, lait, œufs.', vitrine: true, geant: 'Tartelette', nouveau: true }),
       prod('cat-gou', 'Donut chocolat-noisette', '3,10', { photo: photo('images/produits/donut-choco-noix.webp', 50, 50, 1, 'Donut au chocolat et noisettes'), desc: 'Brioché, glaçage chocolat noir, noisettes torréfiées.', allerg: 'Gluten, lait, œufs, fruits à coque.', vitrine: true, geant: 'Donut' }),
       prod('cat-gou', 'Cookie aux pépites', '2,50', { photo: photo('images/produits/cookie.webp', 50, 50, 1, 'Cookie aux pépites'), desc: 'Croustillant dehors, fondant dedans.', allerg: 'Gluten, lait, œufs, soja.', vitrine: true, geant: 'Cookie' }),
       prod('cat-gou', 'Croissant aux amandes', '2,30', { photo: photo('images/produits/croissant-amande.webp', 50, 50, 1, 'Croissant aux amandes'), desc: 'Frangipane maison, amandes effilées.', allerg: 'Gluten, lait, œufs, fruits à coque.', vitrine: true, geant: 'Amandes' }),
