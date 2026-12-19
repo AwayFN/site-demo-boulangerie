@@ -506,8 +506,8 @@
       vide: 'Aucune étape : cette partie n’apparaît pas.',
       champs: function (it, maj) {
         return [
-          texteIt('Grand mot', it, 'mot', maj, { exemple: 'La passion.' }),
-          texteIt('Phrase', it, 'phrase', maj, { exemple: 'Elle commence dans les mains.' }),
+          texteIt('Grand mot', it, 'mot', maj, { exemple: 'La passion' }),
+          texteIt('Phrase', it, 'phrase', maj, { exemple: 'Notre équipe façonne tous nos produits dans notre fournil.' }),
           image('Photo plein écran', function () { return it.photo; }, function (v) { it.photo = v; }, { cle: 'recit:' + it.id })
         ];
       }

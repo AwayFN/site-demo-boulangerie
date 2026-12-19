@@ -5,7 +5,7 @@
   BD.FORMAT = 'site-demo-boulangerie';
   BD.VERSION = 3;
   // Édition des commerces d'exemple : à augmenter quand leurs textes ou leurs photos changent.
-  BD.EDITION_EXEMPLES = 5;
+  BD.EDITION_EXEMPLES = 6;
   // Version des photos fournies : à augmenter quand une photo est remplacée sous le même nom.
   BD.VERSION_PHOTOS = '2.2';
   BD.ADRESSE_EN_LIGNE = 'https://awayfn.github.io/site-demo-boulangerie/';
@@ -393,9 +393,9 @@
     t.mentionsLegales = 'Site de démonstration. Maison Brindille est un commerce fictif : nom, adresse, téléphone, prix et avis sont des exemples. Photos et films : Pexels (licence Pexels).';
     c.annonces = [{ id: 'ann1', texte: 'Nouveau : la brioche du week-end', actif: true, du: '', au: '' }];
     c.recit = [
-      { id: 'r1', film: 'petrin', photo: photo('images/demo/petrin.webp', 46, 50, 1, 'Mains qui pétrissent la pâte'), mot: 'La passion.', phrase: 'Elle commence dans les mains.' },
-      { id: 'r2', film: 'four', photo: photo('images/demo/four.webp', 62, 50, 1, 'Pains dans le four à bois'), mot: 'L’expérience.', phrase: 'Savoir, au premier coup d’œil, quand c’est prêt.' },
-      { id: 'r3', film: 'ouvert', photo: photo('images/demo/croissants-comptoir.webp', 50, 50, 1, 'Croissants dorés'), mot: 'Le goût.', phrase: 'Ça croustille dehors, ça fond dedans.' }
+      { id: 'r1', film: 'petrin', photo: photo('images/demo/petrin.webp', 46, 50, 1, 'Mains qui pétrissent la pâte'), mot: 'La passion', phrase: 'Notre équipe de passionnés façonne avec exigence tous nos produits dans notre fournil.' },
+      { id: 'r2', film: 'four', photo: photo('images/demo/four.webp', 62, 50, 1, 'Pains dans le four à bois'), mot: 'L’expérience', phrase: 'Notre savoir-faire, depuis de nombreuses années, est à l’origine de notre succès.' },
+      { id: 'r3', film: 'ouvert', photo: photo('images/demo/croissants-comptoir.webp', 50, 50, 1, 'Croissants dorés'), mot: 'Le goût', phrase: 'Un croustillant et une saveur inégalables, dus à notre process de fabrication respecté étape par étape.' }
     ];
     c.chiffres = [
       { id: 'ch1', valeur: '12 ans', texte: 'de passion et d’expérience' },
